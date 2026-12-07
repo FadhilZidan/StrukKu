@@ -25,24 +25,29 @@ object ReceiptParser {
 
     /** Merek yang dikenali; dicocokkan per kata supaya "ACE" tidak cocok dengan "PLACE". Urutan: yang lebih spesifik dulu. */
     private val knownMerchants = listOf(
-        "INDOMARET" to null, "ALFAMIDI" to null, "ALFAMART" to null, "SUPER INDO" to "Superindo", "SUPERINDO" to null,
+        "INDOMARET" to null, "INDO MARET" to "Indomaret", "ALFAMIDI" to null, "ALFA MIDI" to "Alfamidi",
+        "ALFAMART" to null, "ALFA MART" to "Alfamart", "SUPER INDO" to "Superindo", "SUPERINDO" to null,
         "HYPERMART" to null, "TRANSMART" to null, "LOTTE MART" to null, "LOTTE GROSIR" to "Lotte Mart", "GIANT" to null,
-        "FAMILYMART" to null, "LAWSON" to null, "CIRCLE K" to null,
-        "KOPI KENANGAN" to null, "JANJI JIWA" to null, "STARBUCKS" to null, "FORE COFFEE" to null, "CHATIME" to null,
+        "HERO" to null, "RANCH MARKET" to null, "FARMERS MARKET" to null, "K3MART" to "K3Mart",
+        "FAMILYMART" to null, "FAMILY MART" to "FamilyMart", "LAWSON" to null, "CIRCLE K" to null,
+        "KOPI KENANGAN" to null, "JANJI JIWA" to null, "STARBUCKS" to null, "FORE COFFEE" to null, "TOMORO" to null,
+        "POINT COFFEE" to null, "CHATIME" to null, "MIXUE" to null,
+        "ROTI'O" to "Roti'O", "HOLLAND BAKERY" to null, "J.CO" to "J.CO", "BREADTALK" to "BreadTalk", "MAKO" to null,
         "MCDONALD'S" to "McDonald's", "MCDONALD" to "McDonald's", "KFC" to null, "HOKBEN" to null, "MIE GACOAN" to null,
-        "RICHEESE" to null, "SOLARIA" to null, "PIZZA HUT" to null,
+        "BURGER KING" to null, "DOMINO'S" to "Domino's", "MARUGAME" to null, "YOSHINOYA" to null, "BAKMI GM" to "Bakmi GM",
+        "WAROENG SS" to "Waroeng SS", "RICHEESE" to null, "SOLARIA" to null, "PIZZA HUT" to null,
         "PERTAMINA" to null, "SHELL" to null, "VIVO" to null, "BP" to null,
         "GUARDIAN" to null, "WATSONS" to null, "KIMIA FARMA" to null, "APOTEK K-24" to "Apotek K-24", "CENTURY" to null,
-        "GRAMEDIA" to null, "ACE" to null, "IKEA" to null, "UNIQLO" to null, "MINISO" to null,
+        "GRAMEDIA" to null, "MR.DIY" to "MR.DIY", "MR DIY" to "MR.DIY", "ACE" to null, "IKEA" to null, "UNIQLO" to null, "MINISO" to null,
         "TOKOPEDIA" to null, "SHOPEE" to null, "LAZADA" to null, "GOFOOD" to "GoFood", "GRABFOOD" to "GrabFood",
         "GOJEK" to null, "GRAB" to null, "PLN" to null,
     )
 
     // ---------- Total ----------
     /** Kata kunci total, dari yang paling bisa dipercaya. Indeks = peringkat (kecil = lebih kuat). */
-    private val totalStrong = Regex("""(?i)(grand\s*total|grandtotal|total\s*(bayar|tagihan|pembayaran|paid|due|dibayar|harus\s*dibayar)|amount\s*due|jumlah\s*(bayar|tagihan)|rp\s*bayar)""")
-    private val totalWeak = Regex("""(?i)(total\s*(belanja|harga|penjualan)|(?<![a-z])(jumlah|tagihan|due)(?![a-z])|^\s*(tl|tt)(?![a-z]))""")
-    private val totalPlain = Regex("""(?i)(?<![a-z])(total|ttl)(?![a-z])""")
+    private val totalStrong = Regex("""(?i)(gr[a4]nd\s*t[o0]t[a4][l1]|grandtotal|t[o0]t[a4][l1]\s*(bayar|tagihan|pembayaran|paid|due|dibayar|harus\s*dibayar|all|net)|amount\s*due|jumlah\s*(bayar|tagihan)|rp\s*bayar)""")
+    private val totalWeak = Regex("""(?i)(t[o0]t[a4][l1]\s*(belanja|harga|penjualan)|(?<![a-z])(jumlah|tagihan|due|netto)(?![a-z])|^\s*(tl|tt)(?![a-z]))""")
+    private val totalPlain = Regex("""(?i)(?<![a-z])(t[o0]t[a4][l1]|jotal|tatal|ttl)(?![a-z])""")
     private val totalLast = Regex("""(?i)(?<![a-z])(amount|tarif)(?![a-z])""")
 
     /** Peringkat baris total: 0 paling bisa dipercaya, -1 bukan baris total. */
@@ -55,7 +60,7 @@ object ReceiptParser {
         else -> -1
     }
     private val notTotal = Regex(
-        """(?i)(sub[\s.-]*t(o)?t(a)?l|subttl|net\s*total|total\s*(item|items|qty|quantity|disc|diskon|hemat|potongan|kembali|kembalian|ongkos|ongkir|makanan|minuman|barang\s*\))|ttl\s*(makanan|minuman)|jumlah\s*item|kembali|change|ppn|pajak|tax|hemat|tunai|cash|tendered|uang\s*bayar|volume|liter)"""
+        """(?i)(sub[\s.-]*t[o0a4]?t[a4]?[l1]|s\.?ot[o0]t[a4][l1]|subttl|net\s*total|t[o0]t[a4][l1]\s*(item|items|iten|itema|qty|quantity|disc|diskon|hemat|potongan|kembali|kembalian|ongkos|ongkir|makanan|minuman|barang\s*\))|ttl\s*(makanan|minuman)|jumlah\s*(item|iten)|kembali|change|ppn|pajak|tax|hemat|tunai|cash|tendered|uang\s*bayar|volume|liter)"""
     )
 
     // ---------- Angka ----------
@@ -73,7 +78,7 @@ object ReceiptParser {
     // ---------- Item ----------
     /** Baris yang menandai akhir daftar barang. */
     private val summaryStart = Regex(
-        """(?i)((?<![a-z])(sub[\s.-]*total|subttl|total|ttl|grand\s*total|grandtotal|harga\s*jual|jumlah|tagihan|net\s*total)(?![a-z])|^\s*(tl|tt|due)(?![a-z])|items?\s*:|\d\s*x\s*items|^\s*\d+\s*items?\s*,?\s*$|ongkos\s*kirim|ongkir|biaya|platform\s*fee|(?<![a-z])fare(?![a-z])|tarif(?![a-z]))"""
+        """(?i)((?<![a-z])(sub[\s.-]*t[o0a4]?t[a4]?[l1]|s\.?ot[o0]t[a4][l1]|subttl|t[o0]t[a4][l1]|jotal|tatal|ttl|gr[a4]nd\s*t[o0]t[a4][l1]|grandtotal|harga\s*jual|jumlah|tagihan|net\s*total|netto)(?![a-z])|^\s*(tl|tt|due)(?![a-z])|items?\s*:|\d\s*x\s*items|^\s*\d+\s*items?\s*,?\s*$|ongkos\s*kirim|ongkir|biaya|platform\s*fee|(?<![a-z])fare(?![a-z])|tarif(?![a-z]))"""
     )
     /** Baris kepala / info yang punya angka tapi bukan barang. */
     private val headerLine = Regex(
@@ -361,11 +366,31 @@ object ReceiptParser {
         }
     }
 
-    /** Huruf O yang terbaca di tengah angka ("127,3OO") dikembalikan menjadi nol. */
-    private fun normalizeOcr(s: String): String {
+    /**
+     * Perbaiki salah baca karakter OCR yang umum di angka harga:
+     * - O/o di tengah angka ("127,3OO") -> 0
+     * - l/I/| di dalam angka berpemisah ribuan ("l5.000", "12,50I") -> 1
+     * - S/B di dalam angka berpemisah ribuan ("1S.000", "12.B00") -> 5/8
+     * - Koma sen ",00" yang hilang ("9.50000" -> "9.500,00")
+     * - Pemisah ribuan yang terbaca spasi ("18 000" -> "18.000")
+     */
+    internal fun normalizeOcr(s: String): String {
         var out = s
         repeat(3) { out = out.replace(Regex("""(?<=\d[.,]?)[Oo](?=[\dOo.,]|\b)"""), "0") }
-        // Pemisah ribuan terbaca spasi: "Mineral Water 18 000" -> "18.000".
+        // l/I/| sebagai angka 1 di dalam nominal berpemisah ribuan.
+        out = out.replace(Regex("""(?<=^|\s|[Rr][Pp]\.?\s?)[lI|](?=\d{0,2}[.,]\d{3}(?!\d))"""), "1")
+        out = out.replace(Regex("""(?<=\d[.,]\d{0,2})[lI|](?=\d{0,2}(?:\s|$|[.,]))"""), "1")
+        // S -> 5 dan B -> 8 di sekitar pemisah ribuan.
+        out = out.replace(Regex("""(?<=\d)S(?=[.,]\d{3}(?!\d))"""), "5")
+        out = out.replace(Regex("""(?<=\d[.,])S(?=\d{2}(?!\d))"""), "5")
+        out = out.replace(Regex("""(?<=\d)B(?=[.,]\d{3}(?!\d))"""), "8")
+        out = out.replace(Regex("""(?<=\d[.,])B(?=\d{2}(?!\d))"""), "8")
+        // Pemisah sen hilang sebelum "00" ("9.50000" -> "9.500,00", "10.00000" -> "10.000,00").
+        out = out.replace(Regex("""(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+)00(?!\d)"""), "$1,00")
+        // Pemisah ribuan terbaca spasi: "1 250 000", "Rp 3 500", "Mineral Water 18 000", "TOTAL : 8 500".
+        out = out.replace(Regex("""(?<=\s|^)(\d{1,3}) (\d{3}) (\d{3})(?=\s|$)"""), "$1.$2.$3")
+        out = out.replace(Regex("""(?i)(?<=rp\.?\s{0,3})(\d{1,3}) (\d{3})(?!\d)"""), "$1.$2")
+        out = out.replace(Regex("""(?<=:\s{1,15})(\d{1,3}) (\d{3})(?=\s*$)"""), "$1.$2")
         out = out.replace(Regex("""(?<=[A-Za-z]\s{1,20}|^)(\d{2,3}) (\d{3})(?=\s*$)"""), "$1.$2")
         return out
     }

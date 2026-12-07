@@ -161,7 +161,7 @@ object BillItems {
     private val tax = Regex("""(?i)(?<![a-z])(ppn|pajak|tax|pb1|pb\s*1|pbjt|vat)(?![a-z])""")
     private val service = Regex("""(?i)(service|servis|svc|layanan|s\.?charge|serv\.?\s*ch)""")
     private val discount = Regex("""(?i)(disc|diskon|discount|potongan|voucher|promo|hemat)""")
-    private val stop = Regex("""(?i)(?<![a-z])(sub[\s.-]*total|subttl|grand\s*total|total|ttl|jumlah|tagihan|tunai|cash|kembali|change|bayar|qris|debit|kredit|gopay|ovo|dana|shopeepay)(?![a-z])""")
+    private val stop = Regex("""(?i)(?<![a-z])(sub[\s.-]*t[o0a4]?t[a4]?[l1]|s\.?ot[o0]t[a4][l1]|subttl|gr[a4]nd\s*t[o0]t[a4][l1]|t[o0]t[a4][l1]|jotal|tatal|ttl|harga\s*jual|anda\s*hemat|pembulatan|rounding|jumlah|tagihan|netto|tunai|non\s*tunai|cash|kembalian|kembali|change|bayar|qris|debit|kredit|gopay|ovo|dana|shopeepay)(?![a-z])""")
     private val header = Regex("""(?i)(jl\.?\s|jalan|telp|tlp|phone|npwp|kasir|ksr|cashier|meja|table|order|no\.?\s*(nota|bill|struk|trx)|tanggal|tgl|date|jam|time|pelanggan|customer|waiter|pelayan|terima\s*kasih|thank)""")
     private val date = Regex("""\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}:\d{2}""")
 
@@ -173,7 +173,7 @@ object BillItems {
         var pendingName: String? = null
         var pendingQty = 1
         var inSummary = false
-        for (raw in lines.map { it.trim() }.filter { it.isNotEmpty() }) {
+        for (raw in lines.map { ReceiptParser.normalizeOcr(it.trim()) }.filter { it.isNotEmpty() }) {
             val amounts = money.findAll(raw).map { toLong(it.groupValues[1]) }.filter { it > 0 }.toList()
             val words = name(raw)
             when {

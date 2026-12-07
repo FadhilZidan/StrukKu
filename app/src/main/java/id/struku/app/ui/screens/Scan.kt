@@ -17,12 +17,16 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import android.view.MotionEvent
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import java.util.concurrent.TimeUnit
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,6 +47,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.FlashOff
+import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material3.CircularProgressIndicator
@@ -111,8 +117,13 @@ fun ScanScreen(vm: MainViewModel, nav: NavController) {
         if (uri != null) vm.processImage(context, uri, Source.SCREENSHOT)
     }
     val imageCapture = remember {
-        ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build()
+        ImageCapture.Builder()
+            .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+            .setJpegQuality(95)
+            .build()
     }
+    var camera by remember { mutableStateOf<Camera?>(null) }
+    var torchOn by remember { mutableStateOf(false) }
     var mode by remember { mutableStateOf(0) }
     val shots = remember { mutableStateListOf<Uri>() }
     val scannerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
@@ -169,6 +180,18 @@ fun ScanScreen(vm: MainViewModel, nav: NavController) {
                 maxLines = 1,
             )
             Spacer(Modifier.width(8.dp))
+            if (hasPermission && camera?.cameraInfo?.hasFlashUnit() == true) {
+                IconBtn(
+                    icon = if (torchOn) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
+                    label = if (torchOn) "Matikan lampu" else "Nyalakan lampu",
+                    onClick = {
+                        val next = !torchOn
+                        torchOn = next
+                        camera?.cameraControl?.enableTorch(next)
+                    },
+                    tint = if (torchOn) Sk.Stabilo else Sk.Surface,
+                )
+            }
         }
     // Jendela kamera bersudut lembut di dalam bingkai nila.
     Box(
@@ -182,7 +205,23 @@ fun ScanScreen(vm: MainViewModel, nav: NavController) {
                     implementationMode = PreviewView.ImplementationMode.COMPATIBLE
                 }
             }
-            AndroidView({ previewView }, Modifier.fillMaxSize())
+            AndroidView(
+                factory = { previewView },
+                modifier = Modifier.fillMaxSize(),
+                update = { view ->
+                    view.setOnTouchListener { v, event ->
+                        if (event.action == MotionEvent.ACTION_UP) {
+                            val pt = view.meteringPointFactory.createPoint(event.x, event.y)
+                            val action = FocusMeteringAction.Builder(pt, FocusMeteringAction.FLAG_AF or FocusMeteringAction.FLAG_AE)
+                                .setAutoCancelDuration(3, TimeUnit.SECONDS)
+                                .build()
+                            camera?.cameraControl?.startFocusAndMetering(action)
+                            v.performClick()
+                        }
+                        true
+                    }
+                },
+            )
             DisposableEffect(lifecycleOwner) {
                 val providerFuture = ProcessCameraProvider.getInstance(context)
                 providerFuture.addListener({
@@ -190,10 +229,14 @@ fun ScanScreen(vm: MainViewModel, nav: NavController) {
                     val preview = Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
                     runCatching {
                         provider.unbindAll()
-                        provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                        camera = provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                        if (torchOn) camera?.cameraControl?.enableTorch(true)
                     }
                 }, ContextCompat.getMainExecutor(context))
-                onDispose { runCatching { providerFuture.get().unbindAll() } }
+                onDispose {
+                    camera = null
+                    runCatching { providerFuture.get().unbindAll() }
+                }
             }
             // Bingkai panduan: empat siku putih yang diam. Garis baca hanya bergerak saat teks sedang dibaca.
             ScanFrame(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 48.dp), busy = scan == ScanState.Reading)
