@@ -1,0 +1,165 @@
+# Struk Indomaret dan Alfamart bergaya hasil ML Kit di HP: header "PT. INDOMARCO PRIMATAMA" tanpa kata INDOMARET,
+# kolom nama dan angka terpecah ke baris berbeda (struk miring), qty menempel ke harga, koma terbaca titik/spasi,
+# kode kasir dan nomor bon berisi angka, nama barang berisi ukuran (600ML, 85G).
+# Disimulasikan dari pola kesalahan ML Kit, bukan teks OCR asli. Ganti/tambah dengan struk asli bila ada.
+=== id: idm-pt-header
+merchant: Indomaret
+date: 2026-11-28 19:42
+total: 32000
+items: 2
+category: belanja
+PT. INDOMARCO PRIMATAMA
+IDM PALAGAN 2
+JL. PALAGAN TENTARA PELAJAR KM 9
+NPWP: 01.337.994.6-092.000
+Bon P4A1-218-11   Kasir: F4A1/123/AGUS
+28.11.26-19:42 2.0.38
+SARI ROTI TAWAR   1   16,500   16,500
+INDOMIE GORENG SPC   5   3,100   15,500
+HARGA JUAL :   32,000
+TOTAL :   32,000
+TUNAI :   50,000
+KEMBALIAN :   18,000
+PPN :   3,171
+LAYANAN KONSUMEN SMS 0811 1500 280
+=== id: idm-kolom-terpecah
+merchant: Indomaret
+date: 2026-11-27 08:15
+total: 27600
+items: 3
+category: belanja
+PT.INDOMARCO PRIMATAMA
+INDOMARET SETURAN
+27.11.26-08:15 2.0.38 F4A1/045/RINA
+AQUA 600ML
+1   3,500   3,500
+TEH PUCUK HARUM 350
+2   3,800   7,600
+ROTI O CHOCO
+1   16,500   16,500
+HARGA JUAL :
+27,600
+TOTAL :
+27,600
+TUNAI :
+30,000
+KEMBALIAN :
+2,400
+=== id: idm-angka-mendahului-nama
+merchant: Indomaret
+date: 2026-11-26 21:05
+total: 22300
+items: 3
+category: belanja
+PT. INDOMARCO PRIMATAMA
+26.11.26-21:05 2.0.38 F4A1/002/ADI
+1   4,800   4,800
+CHITATO SAPI BBQ 35G
+1   12,500   12,500
+SUSU ULTRA COKLAT 250
+1   5,000   5,000
+POCARI SWEAT 350ML
+22,300
+HARGA JUAL :
+22,300
+TOTAL :
+50,000
+TUNAI :
+27,700
+KEMBALIAN :
+=== id: idm-qty-menempel
+merchant: Indomaret
+date: 2026-11-25 12:30
+total: 46200
+items: 3
+category: belanja
+PT INDOMARCO PRIMATAMA
+INDOMARET KALIURANG
+25.11.26-12:30 2.0.38 F4A1/077/DEWI
+MIZONE ACTIV 500  2 5,000 10,000
+SOFTEX DAYCARE 20S 114,900 14,900
+BERAS TOPI KOKI 1KG 121,300 21,300
+HARGA JUAL : 46,200
+TOTAL : 46,200
+DEBIT : 46,200
+=== id: idm-titik-dan-noise
+merchant: Indomaret
+date: 2026-11-24 18:47
+total: 61400
+items: 4
+category: belanja
+PT. INDOMARCO PRlMATAMA
+1DM GODEAN
+24.11.26-18:47 2.0.38 F4A1/019/BAYU
+GULAKU 1KG   1 17.500 17.500
+MINYAK SANIA 1L   1 19.9OO 19.9OO
+KECAP BANGO 135ML   1 8.600 8.600
+TELUR AYAM 1/4KG   1 15.400 15.400
+HARGA JUAL : 61.400
+TOTAL : 61.4OO
+TUNAI : 100.000
+KEMBALIAN : 38.600
+=== id: idm-diskon-hemat
+merchant: Indomaret
+date: 2026-11-23 16:10
+total: 38900
+items: 2
+category: belanja
+PT. INDOMARCO PRIMATAMA
+INDOMARET JAKAL KM 7
+23.11.26-16:10 2.0.38 F4A1/031/SARI
+SUNLIGHT JRK NPS 755   1   19,900   19,900
+DISC. PROMO      -3,000
+SO KLIN PEWANGI 900   1   22,000   22,000
+HARGA JUAL :   41,900
+TOTAL DISC. :   3,000
+TOTAL :   38,900
+I.SAKU :   38,900
+ANDA HEMAT :   3,000
+=== id: idm-kantong-plastik
+merchant: Indomaret
+date: 2026-11-22 10:02
+total: 7200
+items: 2
+category: belanja
+PT. INDOMARCO PRIMATAMA
+22.11.26-10:02 2.0.38 F4A1/088/EKO
+CLEO 1500ML   1   7,000   7,000
+KANTONG PLASTIK   1   200   200
+HARGA JUAL :   7,200
+TOTAL :   7,200
+TUNAI :   10,000
+KEMBALIAN :   2,800
+=== id: idm-footer-saja
+merchant: Indomaret
+date: 2026-11-21 07:55
+total: 9800
+items: 2
+category: belanja
+PT. INDOMARCO PRIMATAMA
+JL. MONJALI NO 21
+21.11.26-07:55 2.0.38 F4A1/014/ANI
+KOPI KAPAL API MIX   2   1,600   3,200
+ROTI SOBEK 6S   1   6,600   6,600
+HARGA JUAL :   9,800
+TOTAL :   9,800
+QRIS :   9,800
+TERIMA KASIH SELAMAT BERBELANJA KEMBALI
+=== id: alfa-pt-header-kolom
+merchant: Alfamart
+date: 2026-11-28 20:12
+total: 25400
+items: 2
+category: belanja
+PT. SUMBER ALFARIA TRIJAYA, TBK
+ALFAMART PALAGAN
+Bon 1Q2W-221-3B Kasir : SITI
+AQUA 1500ML
+2   6,900   13,800
+GOOD TIME COOKIES 72G
+1   11,600   11,600
+Total Item   3
+Total Belanja   25,400
+Tunai   50,000
+Kembalian   24,600
+Tgl. 28-11-2026 20:12:33 V.2026.11.0

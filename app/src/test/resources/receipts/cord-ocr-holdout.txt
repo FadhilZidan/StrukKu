@@ -1,0 +1,1299 @@
+# Data uji (holdout): 114 struk CORD train dengan teks OCR nyata (PaddleOCR), setiap struk ke-7 dari
+# huggingface.co/datasets/mychen76/cord-ocr-text-v2 (turunan CORD v2, CC BY 4.0). Baris disusun dari kotak OCR per posisi y.
+# Label total dan jumlah menu dari ocr_kie. Tidak dipakai untuk menyetel aturan parser.
+=== id: cordocr-3
+total: 302016
+items: 3
+Bintang Bremer 1 59,000
+Chicken H-H 1 190,000
+Ades 1 10,000
+Sub Total 259,000
+Service 9,600
+Tax 52,416
+Discount 19,000
+TOTAL 302,016
+=== id: cordocr-10
+total: 25000
+items: 1
+1Viet Hilk Coffee 25.000
+thot
++y
+S.ototal 25.000
+Jotal 25.000
+CASH 30.000
+Kenbalian 5.000
+=== id: cordocr-17
+total: 24500
+items: 3
+HOMMENICHEHOED
+1 RBCOKLAT BAR 8,000
+1 RB.CREPES TUNA 9,000
+1 RB.SISIR PANDAN 7,500
+ITEM:3 SUBTOTAL 24,500
+PCS3 DUE 24,500
+CASH 50,000
+CHANGE 25,500
+=== id: cordocr-24
+total: 48000
+items: 3
+1001-Choco Bun
+22.000 x1 22.000
+1032-Double Cheddar
+26.000 x1 26.000
+6002-Plastic Bag Medium
+0 x1 0
+Total Item 3
+Total.
+48.000
+Debet Card
+48.000
+=== id: cordocr-31
+total: 31500
+items: 2
+Chicken HCC, 1Pcs 15,000
+Colonel Burger 13,636
+Sub Tatal 28,636
+P.Rest 10 2,864
+Total 31,500
+Cash 40,000
+Kembali 8,500
+2Items,
+=== id: cordocr-38
+total: 24000
+items: 1
+DumDum Thai Iced Green Tea 24.000
+Total 24.000
+Tunai 50.000
+Kembali 26.000
+**
+**
+=== id: cordocr-45
+total: 22000
+items: 2
+2Large1 22.000 0
+1 *PlastiK Kcl
+3 Total 22.000
+Bayar 52.000
+Kembali 30.000
+=== id: cordocr-52
+total: ?
+items: 2
+RTDKunyit 1 15000 15000
+Tepung Jagung 1 15000
+15000
+Sub Total 30000
+Tunai 30000
+Kembalian 0
+=== id: cordocr-59
+total: 25000
+items: 2
+WARUCAWEUDCM
+CHICKEN KATSU 1 12,727
+TORI NASU HASAMI AGE 1 10,000
+SUB.TOTAL 22,727
+RESTAURANT TAX 2,273
+GRAND TOTAL
+CASH[25000] 25.000
+=== id: cordocr-66
+total: 57900
+items: 2
+ISI CAIFUR 143.636 43.636
+AQUA BOTOL 19.000 9.000
+TOTAL 52.636
+TAX10.00% 5,264
+GRAND TOTAL 57.900
+TUNAI 60.000
+KEMBALI 2,100
+=== id: cordocr-73
+total: 9500
+items: 1
+2005-CHEESE JOHN
+9.50000 x1 9.50000
+Total Iten: 1
+Total. 9.50000
+Tendered: 10.00000
+Change: 500,00
+=== id: cordocr-80
+total: 17999
+items: 1
+THAIICED TEA L)
+16,353 16,363
+Jumlah Iten
+Sub Total 16,363
+Pajak Resto 1,636
+Grand Total 17.999
+=== id: cordocr-87
+total: 24000
+items: 1
+*****************
+DEPT02 24,000
+TOTAL 24.000
+CASH 50.000
+CHANGE 26,000
+=== id: cordocr-94
+total: 38000
+items: 2
+4002-Chocolate Orange Peel
+19.000 39.000
+6001-Plastic Baq Snall
+0 1 0
+Total Itema 3
+Total. 38.000
+Cash
+Tendered: 50.000
+Change: 12.000
+=== id: cordocr-101
+total: 14300
+items: 1
+ES CHOCO GREEN TEA 13.000
+Subtotal 13.000
+PPN10% 1.300
+Total 14.300
+Tunai 100.000
+Kembali 85.700
+=== id: cordocr-108
+total: 30000
+items: 1
+1X M-Ice Cream Mi1k Te @30,000 30,000
+Fr Konjac
+70%
+Less Ice
+PB1: 0
+Subtotal: 30,000
+Total: 30,000
+DEBIT: 30,000
+CHANGE: 0
+=== id: cordocr-115
+total: 44500
+items: 3
+Kupon 9 8,182
+Kupon 1 20,000
+LARGE ICED LEMON TEA 12273
+Subtotal 40455
+FB1(10/) 4,046
+Round -1
+Dine In Total 44,500
+Cash 50,000
+Change 5,500
+=== id: cordocr-122
+total: ?
+items: 2
+27
+37,997
+1 Common Law 9,900
+1 Tigger Roll 14,900
+SUBTOTAL 24,800
+CASH SPECIAL DISC 100,000 -300 .net.id 00377 000
+CHANGE 75,500
+TOTAL QTY 2ITEM
+ANDA
+=== id: cordocr-129
+total: 116000
+items: 1
+R SAE
+*4 Pcs -Cheese Tart Rp116000.00
+Box of 4
+pp Carrier
+Subtotal: Rp116000.00
+Total: Rp116000.00
+Customer Paid Cash:a Rp116000.00
+Customer Change: Rp0.00
+=== id: cordocr-136
+total: 66000
+items: 1
+SATE PADANG 60,000
+1.00xITEMS
+SUBTOTAL 60,000
+TAX 10% 6,000
+TOTAL 66,000
+CASH 100,000
+CHANGE 34,000
+=== id: cordocr-143
+total: 41800
+items: 1
+1 Iced Mochaccino 38.000
+Subtotal 38.000
+Pajak 3.800
+Total 41.800
+CASH 102.000
+Kembalian 60.200
+=== id: cordocr-150
+total: 22000
+items: 1
+KFC Winger HC 20,000
+Sub Total 20,000
+Dasar Pengenaan Pajak 20,000
+P.Rest 10% 2,000
+Total 22,00
+Cash 22,000
+1Items
+=== id: cordocr-157
+total: 94000
+items: 2
+2X S~Matcha Macchiato @25,000 50,000
+100%Less Ice
+2X S-Ovaltine Macchiat @22000 44,000
+Less Ice
+100%
+Total: 94,000
+Cash: 100,000
+CHANGE: 6,000
+=== id: cordocr-164
+total: 17999
+items: 1
+THAIICED TEA L)
+16,353 16,363
+Jumlah Item
+Sub Total 16,363
+Pajak Resto 1,636
+Grand Total 17.999
+=== id: cordocr-171
+total: 100000
+items: 3
+Coffee Rocksalt [R] 1 28,000
+PEARL 11 4,000
+ICED NUTELLA LATTE [R] 1 30,000
+PEARL 1 4,000
+ICED MOCHA LATTE [R] 1 30,000
+PEARL 1 4,000
+Total 100,000
+JOOX 100,000
+=== id: cordocr-178
+total: 259000
+items: 2
+LA12392NVS
+GARISH PC 259.000
+HP66000
+PLASTIK BAGAOOQ PC 0
+259.000
+Total RP
+E] BCA DEDIT 259.000
+Total aty
+=== id: cordocr-185
+total: 58000
+items: 1
+1 [RICHE] WHITE SKIMM 52,727
+1PEACH 0
+1LYCHEE 0
+1LONGAN 0
+1 ROASTEDALMOND
+1YELLOWVELVET 0
+1YELLOWVELVET 0
+Sub Total 52,727
+P8110% 5.273
+Total 58,000
+Card Payment 58,000
++++
+=== id: cordocr-192
+total: 56000
+items: 2
+Kupon 7 42727
+MINERAL WATER 8182
+Subtotal 50,909
+PB1(10) 5,091
+Dine In Total. 56,000
+Cash 56,000
+=== id: cordocr-199
+total: ?
+items: 0
+DPHB9169 1 164700.00 164700.00
+1216DPR BATB SDENCHANTEDROS
+AVSC0312 1 74700.00 74700.00
+1216GGM 12TTNHEROYONDU
+AVSC2769 1 74700.00 74700.00
+0217GGM 12TITAN HEROGAMORA
+GROSSTOTAL 314100.00
+NET TOTAL: 314100.00
+=== id: cordocr-206
+total: 63400
+items: 3
+TUNAT KEHRALI GRAND TOTAL TAX10.00% TOTAL HAST FUTIH A.MINERAL EOTOL BASO KUAH 3.636 18,000 16.000 70.000 63,400 57636 43,636 6.600 5,764 8.000 6.000 AFUNG A FUNG AFUNG
+=== id: cordocr-213
+total: 42000
+items: 2
+HURAGUR
+THAI ICED COFFEE
+1@20.000 20.000
+THAI ICED GREEN TEA
+1 @22.000 22.000
+SUB-TOTAL 42.000
+GRANDTOTAL 42.000
+CASH 42.000
+CHANGED 0
+=== id: cordocr-220
+total: 45000
+items: 2
+KING DEAL CHEESE BURGER R 25.000
+1PCBIC 15.909
+Subtotal 40.909
+F81(10) 4.091
+Dine In Total 45.000
+Cash Ro.50.000
+Change Rp.5.000
+=== id: cordocr-227
+total: 9500
+items: 1
+2005-CHEESE JOHN
+9.50000 x1 9.500,00
+Total Item
+Total. 9.500,00
+Cash
+Tendered: 20.000,00
+Change: 10.500.00
+=== id: cordocr-234
+total: 21000
+items: 2
+1 REDBEAN BREAD 9,000
+1 FRANKFRUT SAUSAGE ROLL 12,000
+TOTAL 21,000
+CASH 50,000
+CHANGE 29,000
+=== id: cordocr-241
+total: 49500
+items: 4
+Salad Deluxe 17,272
+2 Perkedel 11,818
+1 Chicken HCC,1Pcs 15,000
+1 CHARGE TA 909
+Sub Total 44,999
+Pembulatan
+P.Rest 10 4,500
+Total 49,500
+Kupon 50,000
+Sisa Bayar 500
+6Items
+=== id: cordocr-248
+total: 24000
+items: 1
+THAI GREEN TEA ICE 24.000
+Total 24.000
+Tunai 54.000
+Kembali 30.000
+** **
+=== id: cordocr-255
+total: 104000
+items: 3
+UNA
+1 NEW BEEF SPAGHETTI 38182
+1 P/P AMERICAN FAV 29091
+1 PAKET HAPPY HOUR 27,273
+1 GARLIC BREAD
+1 DILMAH ENGLISH TEA
+SUBTOTAL 94,546
+TAX 9454
+TOTAL 104,000
+=== id: cordocr-262
+total: 67000
+items: 5
+1 TWIST DONUT 9,000
+1 PEACH PASTRY 17,000
+1 CHOCO CUSTARD PASTRY 12,000
+1 EGG TART 13,000
+1 ROYAL CHEESE TART 16,000
+TOTAL 67,000
+CASH 67,000
+CHANGE 0
+=== id: cordocr-269
+total: 81400
+items: 3
+01110000 TUNA & CHEDDAR 55,000
+04100000 ONI0N RINGS 19,800
+13100000AQUA BTL 6,600
+Total 81,400
+CASH 100,000
+CHANGE 18,600
+=== id: cordocr-276
+total: 19000
+items: 1
+1 Viet Latte
++S 19.000
++Ice
+Subtotal
+Total 19.000
+19.000
+CASH
+Kembalian 50.000
+31.000
+=== id: cordocr-283
+total: 22000
+items: 2
+ELEPHANT READ BEAN
+1 12,000 12,000
+chapsal twister donnut
+1 10,000 10,000
+2 TOTAL 22,000
+CASH 22,000
+CHANGEE
+=== id: cordocr-290
+total: 107998
+items: 1
+CORNON ELEU
+49,090 98,180
+Jumish Item
+Sub Jotal 98,180
+Fagak Resto 9,810
+Grand-Tatal. 107.998
+=== id: cordocr-297
+total: 300300
+items: 11
+1 KUE CUBIT OVO/ 39,000
+SKIPPY
+2 ES BUAH 36,000
+1 DODOT KAKEK 28,000
+1 DODOT CUCU 28,000
+COKLAT
+1 CHOCOLATE MILK 22,000
+SHAKE
+2 T.TARIK GREENTEA 40,000
+DINGIN
+1 CHOCOLATE MILK 22,000
+SHAKE
+1 ICEDCAPPUCINO 24,000
+JELLY
+1 T.TARIKGREENTEA 20,000
+DINGIN
+1 TEH PAHIT PANAS 6,000
+1 MINERAL WATER 8,000
+Total Menu 13
+SUBTOTAL 273,000
+DISKON 0
+BIAYA TAMBAHAN 27,300
+PAJAK PPN 10% O
+PAJAKPBM25% 0
+BIAYA CC 0
+PEMBULATAN 0
+TOTAL 300,300
+=== id: cordocr-304
+total: 35000
+items: 2
+SPECIALTYCOMBO
+1x25,000 25,000
+*SOURCREAM ONION
+1x0 0
+LEMONADER
+1x5,000 5,000
+BOTTLEDWATER
+1 X0 0
+*ADES300ML*
+1 x5,000 5,000
+SUB TOTAL 35,000
+GRANDTOTAL 35,000
+CASHIDR 50,000
+15,000
+CHANGEDUE
+=== id: cordocr-311
+total: 22000
+items: 1
+jacges
+Daopes
+Ranana Cho + NuTea 20000
+SubTotal: 20,000
+PR1: 2,000
+Total: 22,0003
+cash: 22.000
+=== id: cordocr-318
+total: 50000
+items: 1
+1 CHOCO TIME 50,000
+TOTAL 50,000
+CARD 50,000
+=== id: cordocr-325
+total: 287760
+items: 4
+1 A0P Seafood 85.000
+1 Omurice Katsu Curry 95.000
+1 Earl Gray Tea 35,000
+1 Hot Tea 25,000
+SUBTOTAL 240.000
+Service 21600
+PB1 26160
+TOTAL 287.760
+=== id: cordocr-332
+total: 60523
+items: 5
+1X5,000
+CF NASI PUTIH 5,000
+MEGA Discount 250-
+1X5,000
+CF NASI PUTIH 5.000
+MEGA Discount 250-
+1X15,000
+CF BBQ CHKN WING 15.000
+0.354X73,500
+FILLET DORI 26,019
+HEGA Discount 1,301-
+1X11.900
+KERUPUK KERING 11,900
+MEGA Discount 595-
+SUBTOTAL: 60.523
+TOTAL: 60.523
+MEGA OFFLINE EFT: 60,523
+=== id: cordocr-339
+total: 38000
+items: 1
+AuntieAnne's
+STIXECLAIRS
+2 19,000 38,000
+SUB TOTAL 38,000
+GRANDTOTAL 38,000
+CASHIDR 50,000
+CHANGEDUE 12,000
+%
+=== id: cordocr-346
+total: 45000
+items: 2
+3<AYA BUN 28,500
+1 JRISPY REAL CHEESE 16,500
+TOTAL 45,000
+CASH 50,000
+CHANGE 5,000
+=== id: cordocr-353
+total: 18999
+items: 1
+3
+CHrOP
+Chrge
+Soft Ori 3 Tap 17,272
+Top Oreo
+Top-Oreo CHrO
+Top Banana
+SubTotal: 17,272
+PB1: 1,727
+Totals 18,999
+cash: 18,99 CHrOm
+=== id: cordocr-360
+total: 96000
+items: 4
+2 TWIST ORANGE CHOCO DONUT 20,000
+2 CHOCOLATE TWIST 32,000
+1 REAL CHOCOLATE ROLL 16,000
+2 CHOCOLATE SOBORO 28,000
+TOTAL 96,000
+CASH 100,000
+CHANGE 4,000
+=== id: cordocr-367
+total: 80500
+items: 5
+2 TWIST DONUT 18,000
+1 BROWNIE 21,000
+1 REAL GANACHE 16,500
+1REAL CHOCOLATE ROLL 16,000
+REDBEAN BREAD 9,000
+TOTAL 80,500
+CARD 80,500
+=== id: cordocr-374
+total: 70000
+items: 3
+3002-Kyoto Choco Mochi
+14.000 x4 56.000
+3001-sakura Mochi
+14.000 x1 14.000
+6001-Plastic Bag Small
+0 x1 0
+Total Item: 6
+Total. 70.000
+Cash
+Tendered: 100.000
+Change: 30.000
+=== id: cordocr-381
+total: 16000
+items: 2
+ICMMEHTHEHOLE
+1RB.AI-AI CHOCO 8,000
+1RB.COKLAT COFFEE 8,000
+ITEM:2 SUBTOTAL 16,000
+PCS2 DUE 16,000
+CASH 16,000
+=== id: cordocr-388
+total: 553200
+items: 9
+0OO1 escargot florentine
+132,000 32.000
+0045 Zurich Geschnitzel
+1- 82,000 82.000
+0050 Valdostana
+3 59.000 177.000
+0056 Chicken Herb Crust
+1- 52,000 52.000
+0079 Lasagna Di Came
+1-54.000 54.000
+0134 Lemon Jc
+1-25,000 25.000
+Apple Pic
+1-25.000 25.000
+hottea
+112,000 12.000
+hot lemon tea
+22,000 22.000
+Sub Total 481,000
+Services 24.050
+Tax 48,100
+CS Scanned with 553,200
+CamScanner
+=== id: cordocr-395
+total: 155999
+items: 4
+****************************************
+3 Bakmi Ayam Spc Ng 73.635
+3Box Bakmie M 0
+1 Bakmi Ultah 68.182
+1 Box Yi Fu Mie L 0
+Subtotal 141.817
+PB1 14.182
+8 Total 155.999
+Bayar 160.000
+Kembali 4.001
+=== id: cordocr-402
+total: 247500
+items: 1
+1.5AM 225.000
+ST. 225.000
+10%
+TAX 22.500
+1
+TOTAL
+247500
+CASH 247.500
+=== id: cordocr-409
+total: 41000
+items: 1
+BBQ Chicken 41,000
+-Sedang Q
+ITEMS:1 41.000
+Total 41,000
+Pay Cash 50,000 Change:9,000
+=== id: cordocr-416
+total: 133000
+items: 5
+NIKUUDON 1 49,091
+ABURA UDON (SPICY) 1 40,909
+INARI 10,000
+KAKIAGE TEMPURA 10,000
+COLD OCHA 1 10,909
+SUB.TOTAL 120,909
+RESTAURANT TAX 12,091
+GRAND TOTAL
+CASH[133000] 133.000
+Change:0
+=== id: cordocr-423
+total: 22000
+items: 2
+1 [MD] SOFT STEAMED CHEESEC 10,000
+1 CHOCO CUSTARD PASTRY 12,000
+TOTAL 22,000
+CASH 100,000
+CHANGE 78,000
+=== id: cordocr-430
+total: 87000
+items: 3
+HARREERA
+4005-Maple glazed
+25.000 1 25.000
+6001-Plastic Bag Small
+0x1
+5003-Chokoreto Cookies
+62.000 x1 62.000
+Total Item 3
+Total. 87.000
+Cash
+Tendered: 100.000
+Change: 13.000
+=== id: cordocr-437
+total: 256000
+items: 2
+E
+4808539 TALKING ACTIVITY BK
+1 254,500 254,500
+1500 KERTAS KADO 1500
+1 1,500 1,500
+Item 2Qty
+SUBTOTAL 256,000
+TOTAL 256,000
+CASH 256,000
+KEMBALI 0
+=== id: cordocr-444
+total: 52800
+items: 1
+Kav
+Arem Arem
+4X 12.000 48.000
+Subtotal 48.000
+Tax 10.0% 4.800
+Total 52.800
+Cash 54.000
+Change 1.200
+=== id: cordocr-451
+total: 13200
+items: 1
+Cheese Twist
+1x -12.000 12.000
+Subtotal 12.000
+Tax10.0%) 1.200
+Total 13.200
+Other 13.200
+=== id: cordocr-458
+total: 22000
+items: 1
+DumDum Thai Iced Tea x 22.000
+Total 22.000
+Tunai 25.000
+Kembali 3.000
+** **
+=== id: cordocr-465
+total: 56760
+items: 3
+NASI RAMES 15,000
+AYAM PANGGANG 22,000
+ES TEH/TAWAR 11,000
+TAXABLE1 48,000
+SERVICE CH 3,600
+TAX 10% 5,160
+HOLD 56,760
+BFWD 56,760
+=== id: cordocr-472
+total: 3100
+items: 2
+DACGLI
+GALPKRTALTAEA
+LEMINERALE 6OOML 3100 3.100
+PLASTIK SDG 1 1
+DISKON (1)
+HARGA JUAL 3,100
+TOTAL 3.100
+TONAL 5.000
+KEMBALT 1900
+PIN=282
+mAScanner
+=== id: cordocr-479
+total: 498608
+items: 2
+94759141 VALIN0 DONNA 498,608
+2 349,900
+disc toko 25%2-174,950
+disc mrcday 5%2-26242
+93025784SBSIZE 45.5 0
+TOTA 498,608
+=== id: cordocr-486
+total: 28000
+items: 1
+AuntieAnne's
+ALMOND CREAM CHEESE
+128,000 28,000
+SUB TOTAL 28,000
+GRANDTOTAL 28,000
+CASHIDR 30,000
+CHANGEDUE 2,000
+=== id: cordocr-493
+total: 41000
+items: 3
+1Large1 3 Small1 11.000 30.000
+1 *Plastik kcl 0
+5 Total 41.000
+Bayar 100.000
+Kembali 59.000
+=== id: cordocr-500
+total: ?
+items: 3
+AFUNG NGA FUNGA FUNGAFU
+PASO TAHU BIHLN 150.000 5000
+LIMAU KASTURI 113.636 13,60
+LOYALTYPROGRAN 1 0
+TOTAL 63,63
+DFP 6363
+TAX10.00% 636
+GRAND TOTAL 7000
+TUNAL 70.000
+KEMEALI
+AFUNG
+=== id: cordocr-507
+total: ?
+items: 1
+Produk Pertanax
+Harga/L Rp.9.850
+Jml Liter 22.10
+Jal Rupiah Rp.217.685
+=== id: cordocr-514
+total: 35000
+items: 2
+2 APPLE PIE 22,000
+13,000
+TOTAL 35,000
+CASH 100,000
+CHANGE 65,000
+=== id: cordocr-521
+total: 172000
+items: 3
+1 NEW BEEF SPAGHETTI 40,000
+1NEW BEEF LASAGNA 47,273
+1PAKET BER2 69,091
+1 BREAD N CHEESE DEL
+1 CRABSTICK FUSILLI DEL
+1 P/P THUOSAND ISL DEL
+1 ORANGE JUICE DELIGHT
+1 LIPTON ICE TEA DEL
+SURTOTAL 156,364
+TAX 15,636
+TOTAL 172,000
+=== id: cordocr-528
+total: 70000
+items: 3
+1 CHOCOLATE ECLAIR 13,000
+1 JOUBLE CHEESE PAN BREADL 37,000
+1 NHOLE WHEAT PAN BREAD 20,000
+TOTAL 70,000 100,000
+JASH CHANGE 30,000
+=== id: cordocr-535
+total: 14000
+items: 1
+I Milo 14,000
+SUBTOTAL 14,000
+TOTAI 14.800
+CASH
+=== id: cordocr-542
+total: 66000
+items: 1
+3 SIEKO 60,000
+Subtotal 60,000
+Pb1 6,000
+Total 66,000
+CASH 70,000
+Cash CHANGE -4,000
+Total Item 1
+Total Qty 3
+=== id: cordocr-549
+total: 49000
+items: 4
+1 [MD] SOFT STEAMED CHOCOCA 10,000
+1 [MD] SOFT STEAMED CHEESEC 10,000
+1 [MD] MINI CASTELLA ORIGIN 11,000
+2 REDBEAN BREAD 18,000
+TOTAL 49,000
+CASH 100,000
+CHANGE 51,000
+=== id: cordocr-556
+total: 9900
+items: 2
+-
+AFA ALAH
+KP BRANDING S 1 1
+Disc, -1
+HYDROCOCO250ML 2 6,900 13,800
+Disc. -3,900
+Total Iten 13,801
+Total Disc. 3,901
+Total Belanja 9,900
+GOPAY WALLET 9,900
+Kembalian 0
+PPN 1,236)
+Igl.
+CS
+wsarana
+=== id: cordocr-563
+total: 375000
+items: 7
+1 Mocha 47,273
+1Cappucino 36,364
+1 Ice Tea 0
+1 Ice Tea Lemon 29,091
+1 Lemon Juice 36,364
+1 Croque Mme. 0
+1 Mme Beef 87,273
+1 Caesar Salad 72,727
+1 Canele (Mini) 31,818
+Subtotal 340,909
+PB1 34,091
+Total 375,000
+Go Pay 375,000
+Total Item 7
+Total Qty 7
+=== id: cordocr-570
+total: 43500
+items: 3
+Tan ears
+1 REDBEAN BREAD 9,000
+1 KAYA BUN 9,500
+2 REAL MILK CHOCO BREAD 25,000
+TOTAL 43,500
+CASH 50,500
+CHANGE 7,000
+=== id: cordocr-577
+total: 20000
+items: 1
+1X S-Chocolate Milk @20,000 20,000
+Less Ice
+PB1: 0
+Subtotal: 20,000
+Total: 20,000
+Cash: 20,000
+CHANGE: 0
+=== id: cordocr-584
+total: 79750
+items: 7
+BENTOCHICKEN 1.00 32,000.00 32,000.00
+TERIYAKI
+SURIMI-SATSUMA 1.00 8,000.00 8,000.00
+AGEVEGETABLE
+CALAMARIKATSU 1.00 9,000.00 9,000.00
+DORIKATSU 1.00 9,000.00 9,000.00
+ROBA-SPICYKAWA 1.00 9,000.00 9,000.00
+SKEWERKULIT
+SENDOKDAN GARPU 1.00 1.000.00 1,000.00
+PLASTIK
+SALADDRESSING 1.00 4,500.00 4.500.00
+SPICY TOMATOES
+KEWPIE25ML
+Subtota! 72,500.00
+Tax 7,250.00
+TotalAmount 79,750.00
+Pembulatan -250.00
+TUINAI 79,500.00
+Kembalian 20,500.00
+=== id: cordocr-591
+total: 30000
+items: 1
+1 Gangster BZR 30.000
++Level 0
+Subtotal 30.000
+Total 30.000
+CASH 30.000
+Kembalian
+=== id: cordocr-598
+total: ?
+items: 0
+WALL'S BABY SHARK 60 1 3000 3,000
+MAGNUM WHT ALMND 80 1 15000 15,000
+WALL'S FEAST VNILA65 1 5400 5,400
+HARGA JUAL 23,400
+TOTAL. 23,400
+TUNAI 50.000
+KEMBALI 26,600
+PPN=2,127
+=== id: cordocr-605
+total: 128000
+items: 2
+ES KOPI SUSU6 108.000
+ES KOPI SOKLAT1 20.000
+Total 128.000
+GoPay 128.000
+Kembali 0
+=== id: cordocr-612
+total: 37000
+items: 3
+Mineral Water 6,364
+1 Mocca Float 8636
+1 1 PC CHOCHICKS 18,636
+Sub Total 33,636
+P.Rest 10% 3,364
+Total 37,000
+Cash 50,000
+Kembali 13,000
+3 Items,
+=== id: cordocr-619
+total: 58000
+items: 2
+****************************************
+1 Nasi Goreng 29.091
+1 Nasi Goreng Ayam 23.636
+Subtotal 52.727
+PB 1 5.273
+2 Total 58.000
+DEBIT 1 58.000
+=== id: cordocr-626
+total: 161000
+items: 5
+Mineral Water (S) 15.000
+Pocky Chocolate 20.000
+Nerds Strw Grape 42.000
+Nerds Trop Punch 42.000
+Nerds Watermelon 42.000
+TOTAL 161.000
+CASH 161.000 0
+CHANGED
+=== id: cordocr-633
+total: 68500
+items: 6
+i Pavarotti 16,000
+1 Loy Triangle 12,000
+1Choco Bun 10,500
+1 Mgc Chees Wd 10,000
+1Hot Cappuceino 20,000
+1 Ice Cappuccino 20,000
+SUBTOTAL 88,500
+Beverage 504 20,000
+DUE 48,500
+CASH 100,000
+CHANGE 31,500
+TOTAL QTY 6ITEM 6.PCS
+=== id: cordocr-640
+total: 49000
+items: 1
+laollao.
+1 medium tub 49,000.0 49,000.0
+Subtotal: 44545.45
+Tax10.00% ,454.55
+TOTAL: 49,000.00
+Paid: 50,000.00
+Change: ,000.00
+=== id: cordocr-647
+total: 118000
+items: 3
+6001-Plastic Bsnall
+0 0,00
+5onz-Chokoreto Coskies
+62.00700x1 62.00000
+5001-Corn FlkesCbokies
+56.000,00 56.000,00
+Total Iteme 7
+Total. 118.000,00
+Debet Card 118.00000
+=== id: cordocr-654
+total: 56000
+items: 1
+ALMOND CREAM CHEESE
+2 28,000 56,000
+SUB TOTAL 56,000
+GRANDTOTAL 56,000
+CASHIDR 100,000
+CHANGEDUE 44,000
+=== id: cordocr-661
+total: 100000
+items: 2
+1 [REG]BLACK SAKURA 45,455
+1LYCHEE
+0
+1DRAGONFRUIT
+0
+1 [REG]BLACK SAKURA 45,455
+1PEACH
+1COOKIE DOH SAUCES 0
+0
+Sub Total 90,909
+PB1(10%) 9,091
+Rounding 0
+Total 100,000
+Voucher Payment 100,000
+=== id: cordocr-668
+total: 94999
+items: 4
+BEEF CURRYRICE 1 49,091
+EBITEMPURA 1 13,636
+SKEWERED TOFUROLL 1 12,727
+HOT OCHA 1 10,909
+SUB.TOTAL 86,363
+RESTAURANT TAX 8,636
+GRAND TOTAL
+CA5H[94999] 94,999
+Change:5.001
+=== id: cordocr-675
+total: 45000
+items: 1
+Salted Egg Yalk Chicken 45,000
+ITEMS:1 45.000
+Tatal 45,000 Te
+Pay Cash 50,000 Change:5,000
+=== id: cordocr-682
+total: ?
+items: 1
+NASI 2SAYUR TELR
+15000
+ITENS 1Q
+CASH15000
+=== id: cordocr-689
+total: 24000
+items: 2
+-
+DADA DADA
+122.000 22.000
+ateh Tawar ateh Tawar
+12.000 2.000
+SUBTOTAL 24.000
+DISCOUNT
+TAX 0
+ROUNDING 0
+TOTAL 24.000
+Pembayaran(Cash) 50.000
+Change 26.000
+=== id: cordocr-696
+total: 52500
+items: 4
+1 Spaghett Deluxe 8.132
+1 Lychee Float 5.909
+1 SB1 HC 27.727
+1 Perkedel 5.909
+Sub Total 47,727
+P.Rest 10% 4.773
+Total 52,500
+Cash 60,000
+K.embali 7,500
+4Items
+=== id: cordocr-703
+total: 60000
+items: 1
+XXI
+cafe
+2 Combo 1 60.000
+TOTAL 60.000
+CASH 60.000
+CHANGED 0
+=== id: cordocr-710
+total: 31000
+items: 1
+1 x STBERRY MT L TOPPING 27,000
+PUDDINGL) 4.000
+ICE LESS 0
+SUGAR LESS 0
+SUB TOTAL 31,000
+TOTAL SALES 31,000
+TOTAL ITENS 1
+VOUCHER 450J0000259075 20.000
+CASH 15,000
+CHANGE 4,000
+=== id: cordocr-717
+total: 55000
+items: 3
+XXI
+cafe
+1 Coke (L) 25.000
+1 XXI Java Tea Spc 25.000
+1 Extra Je11y Lychee 5.000
+TOTAL 55.000
+CASH 55.000
+CHANGED 0
+=== id: cordocr-724
+total: 24000
+items: 1
+Dorepes
+Darepes
+1SmokeBeef + NuTes 21818
+SubTotal: 21,818
+PB1: 2,182
+Total: 24,000
+Debit Carda 24,000
+=== id: cordocr-731
+total: 91000
+items: 3
+BORNGA
+1 TEHPUCUK 9,091
+1SPICYC CHEESE 40,000
+1 WOOSAM RICER 33,636
+Subtotal 82,727
+Tax 8,273
+Total 91,000
+CASH 91,000
+=== id: cordocr-738
+total: 29500
+items: 3
+MEDIUM FRTES 14,545
+REGULAR COKE 7.273
+K11CHOCO1217 5,000
+Subtotal 26.010
+PB1(107) 2,692
+Dine In Tota! 29,500
+Cash Rp.29500
+=== id: cordocr-745
+total: 3400
+items: 1
+3041906 GUARDIAN F/TISUE 3.400
+SURTOTAL 3:400
+CASH 4.000
+CHANGE DUE 600
+Total Hero 3400
+ITEMS PURCHASED:1
+=== id: cordocr-752
+total: 57173
+items: 2
+*******
+1 PECEL MADIUN 39.500
+1AIR MINERAL 10.000
+Subtotal 49.500
+Servi Charge 5 2.475
+Pajak Rest 10 5.198
+2 Total 57.173
+=== id: cordocr-759
+total: 64000
+items: 6
+TWIST DONUT
+1 9000 9000
+MILK PASTRY ROLL
+1 9000 9000
+[MD] SOFT STEAMED CHOCOCAKE
+1 10000 10000
+REDBEAN BREAD
+1 9000 9000
+KAYA BUN 1 9500 9500
+PREMIUM MILK PAN BREAD 1 17500 17500
+TOTAL 64000
+6 CASH 100000
+CHANGE 36000
+=== id: cordocr-766
+total: 74000
+items: 3
+[MD] SOFT MORNING ROLL 18,000
+2 REAL HONEY PANCAKE BREAD 20,000
+4 CUSTARD BRIOCHE 36,000
+TOTAL 74,000
+JASH 100,000
+CHANGE 26,000
+=== id: cordocr-773
+total: 21000
+items: 2
+1 CHOCO CUSTAF D PASTRY 12,000
+1 CUSTARD BRIC CHE 9,000
+TOTAL 21,000
+CASH 50,000
+CHANGE 29,000
+=== id: cordocr-780
+total: 105000
+items: 1
+PAKET NYLON HEADBAND
+105.000
+Total 105.000
+Kartu 105.000
+Kembali 0
+=== id: cordocr-787
+total: 246073
+items: 10
+1X38.900
+L9 TOILETHRUSH102 38,900
+MEGA Discount 3.890
+1X25,900
+TAMMIA 259 25.900
+MEGA Discount 2590-
+1X33,500
+WDH SUN GEL 40M 33.500
+MEGA Discount 3.350-
+1X21.900
+TAM424BUFFER219 21.900
+MEGA Discount 2190-
+1X67.600
+SIKAT BOTOL/RSC 67.600
+MEGA Discount 6760-
+1X27400
+GOCUJANG H.200G 27.400
+MEGA Discount 2740-
+0.064X37.500
+PM CARE HIJAL CURA 2400
+MEGA DisCount 240-
+0.482X30.900
+TIMUN JEFANG 14.894
+MEGA Discount 1:489
+1X7420
+KONGKEE TOFU JEPUN 7.420
+MEGADiscount 742-
+1X33.500
++PALM SHW GEL 450 33.500
+MEGA Discount 3.350-
+SUBTOTAL: 246.073
+TOTAL: 246.013
+=== id: cordocr-794
+total: 1220500
+items: 6
+13PAKET WEEKEND1 55.000 715.000
+6PAKET WEEKEND2 80.000 480.000
+1ESJERUK 13.000
+JESTEH TAWAR 3.000
+1KOPIHITAM 8.500
+ES BATU 1.000
+Im6 Total 1.220.500
+Qty23 Tunai 1.250.000
+Kembali 29.500

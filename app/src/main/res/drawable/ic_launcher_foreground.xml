@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon: struk gading bertepi sobek di atas nila, baris total berwarna soga, satu motif kawung di kepala struk. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF6EFE0"
+        android:pathData="M38,28 Q36,28 36,30 L36,77 L40.5,81 L45,77 L49.5,81 L54,77 L58.5,81 L63,77 L67.5,81 L72,77 L72,30 Q72,28 70,28 Z" />
+    <path android:strokeColor="#FF9A4F24" android:strokeWidth="1.6"
+        android:pathData="M52.10,33.20a1.90,2.70 0 1,0 3.80,0a1.90,2.70 0 1,0 -3.80,0M52.10,40.80a1.90,2.70 0 1,0 3.80,0a1.90,2.70 0 1,0 -3.80,0M47.50,37.00a2.70,1.90 0 1,0 5.40,0a2.70,1.90 0 1,0 -5.40,0M55.10,37.00a2.70,1.90 0 1,0 5.40,0a2.70,1.90 0 1,0 -5.40,0" />
+    <path android:fillColor="#FF1D2A5C" android:pathData="M43,47 L65,47 L65,49.5 L43,49.5 Z" />
+    <path android:fillColor="#FF1D2A5C" android:pathData="M43,53.5 L60,53.5 L60,56 L43,56 Z" />
+    <path android:fillColor="#FF9A4F24" android:pathData="M42,62 L66,62 Q67,62 67,63 L67,69 Q67,70 66,70 L42,70 Q41,70 41,69 L41,63 Q41,62 42,62 Z" />
+</vector>

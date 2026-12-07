@@ -1,0 +1,1014 @@
+# Contoh dari CORD v2 (Clova AI, lisensi CC BY 4.0, huggingface.co/datasets/naver-clova-ix/cord-v2).
+# Struk restoran/kafe/toko roti Indonesia; baris disusun ulang dari kotak kata anotasi (row_id, urut x).
+# CORD menyamarkan nama toko dan tanggal, jadi label di sini hanya total dan jumlah item (menu).
+=== id: cord-test_0
+total: 60000
+items: 1
+901016 -TICKET CP
+2 60.000 60.000
+TOTAL DISC $ -60.000
+TAX 5.455
+Subtotal 60.000
+TOTAL (Qty 2.00 60.000
+EDC CIMB NIAGA No: xx7730 60.000
+=== id: cord-test_1
+total: 91000
+items: 3
+J.STB PROMO 17500
+Y.B.BAT 46000
+Y.BASO PROM 27500
+TOTAL 91000
+CASH 91000
+=== id: cord-test_2
+total: 28000
+items: 1
+1 JASMINE MT ( L ) 24,000
+COCONUT JELLY ( L ) 4,000
+SUB TOTAL 28,000
+TOTAL SAI S 28,000
+TOTAL ITEMS 1
+CASH 100,000
+CHANGE 72,000
+=== id: cord-test_3
+total: 11000
+items: 1
+1X @11000
+DONAT GULA 11,000
+1.00xITEMs
+SUBTOTAL 11,000
+TOTAL 11,000
+CASH 11,000
+=== id: cord-test_76
+total: ?
+items: 4
+BASO TAHU *46000
+NASI PUTIH *6000
+BASO TAHU *46000
+2x 6000
+NASI PUTIH *12000
+TEMS 50 -
+ASH
+*110000
+=== id: cord-test_77
+total: 17000
+items: 1
+TRIPPLE CHEESE
+1 x 17,000 17,000
+SUB TOTAL 17,000
+GRAND TOTAL 17,000
+CASH IDR 22,000
+CHANGE DUE 5,000
+=== id: cord-test_78
+total: 30000
+items: 1
+1 Lemon Tea (L) 25.000
+1 Extra Jelly Lychee 5.000
+TOTAL 30.000
+CASH 30.000
+CHANGED 0
+=== id: cord-test_79
+total: 22000
+items: 2
+1001-Choco Bun
+22.000 x1 22.000
+6001-Plastic Bag Small
+0 x1 0
+Total Item: 2
+22.000
+22.000
+=== id: cord-test_80
+total: 25000
+items: 1
+1 Viet Milk Coffee 25,000
++Ice
++M
+Subtotal 25.000
+Total 25.000
+CASH 25.000
+Kembalian 0
+=== id: cord-test_81
+total: 50000
+items: 3
+3002-Kyoto Choco Mochi
+14.000 x2 28.000
+1001-Choco Bun
+22.000 x1 22.000
+6001-Plastic Bag Small
+0 x1 0
+Total Item: 4
+Total. 50.000
+=== id: cord-test_82
+total: 385000
+items: 3
+Chocolate Log Cake 1x 115,000 115,000
+Snowman Cake Chocolate 1x 60,000 60,000
+Strawberry Log Cake 2x 105,000 210,000
+Sub Total 385,000
+GRAND TOTAL 385,000
+VISA MASTER 385,000
+8213
+CHANGE 0
+=== id: cord-test_83
+total: 23000
+items: 1
+1 COOKIES AND CREAM 20,909
+Subtotal 20,909
+PAJAK 10% 2,091
+1 Total 23,000
+Tendered 25.000
+Kembali 2.000
+=== id: cord-test_84
+total: 39600
+items: 2
+Kroket
+1x @ 12.000 12.000
+Arem Arem
+2x @ 12.000 24.000
+Subtotal Rp 36.000
+Tax (10.0%) Rp 3.600
+Total Rp 39.600
+Other Rp 39.600
+=== id: cord-test_85
+total: 197450
+items: 11
+3 Nasi Putih 30.000
+1 Nasi Tambah 7.000
+2 Ayam Pop 40.000
+1 Samabal SP 11.000
+1 Sambal Gabus Asin Cb
+18.000
+1 Kerupuk Kuah 15.000
+1 Ikan Bawal Besa 28.500
+1 Telur Dadar 10.000
+1 Teh Es 7.000
+1 Teh Manis 9.000
+1 Es Batu 4.000
+Subtotal 179.500
+Pajak Rest. 10% 17.950
+14 Total 197.450
+Ttl Makanan 159.500
+Ttl Minuman 20.000
+Cash 197.450
+=== id: cord-test_86
+total: 22000
+items: 2
+1 Cheezemania 9,500
+1 Mamamia 12,500
+SUBTOTAL 22,000
+DUE 22,000
+CASH 52,000
+CHANGE 30,000
+TOTAL QTY 2 ITEM 2 PCS
+=== id: cord-test_87
+total: 40150
+items: 1
+1 PHOTAI CHIN 36,500
+Sub Total 36,500
+PB1 10.0% : 3,650
+Grand Total : 40,150
+5183230101 CREDIT CARD 40,150
+=== id: cord-test_88
+total: 47000
+items: 2
+STIX ECLAIRS
+1 x 19,000 19,000
+ALMOND CREAM CHEESE
+1 x 28,000 28,000
+SUB TOTAL 47,000
+GRAND TOTAL 47,000
+VISA 8945 47,000
+CHANGE DUE 0
+=== id: cord-test_89
+total: 40000
+items: 1
+1 XXL Crispy Chicken 40,000
+1 Pedas sedikit 0
+ITEMS: 1 40,000
+Total 40,000
+Pay Cash 50,000 Change : 10,000
+=== id: cord-test_90
+total: 29500
+items: 1
+1 CIRENG PANDAWA 26,818
+Subtotal 26,818
+Pb1 2,681
+Total 29,500
+CASH 29,500
+Total Item 1
+Total Qty 1
+=== id: cord-test_91
+total: 21000
+items: 2
+1 BAKSO BNGKS 15.000
+6 GORENGAN 6.000
+TL 21.000
+CASH 30.000
+CG 9.000
+=== id: cord-validation_0
+total: 45500
+items: 3
+1 REAL GANACHE 16,500
+1 EGG TART 13,000
+1 PIZZA TOAST 16,000
+TOTAL 45,500
+CASH 50,000
+CHANGE 4,500
+=== id: cord-validation_1
+total: 23000
+items: 1
+Kopi Susu Kolonel 1 23.000
+Total 23.000
+Tunai 50.000
+Kembali 27.000
+=== id: cord-validation_2
+total: 20000
+items: 1
+1 S-Ovaltine 20,000 20,000
+50%
+PB1: 1,818
+Subtotal: 18,181
+Total: 20,000
+Cash: 100,000
+CHANGE: 80,000
+10% Tax Included
+=== id: cord-validation_3
+total: 28000
+items: 1
+1X M-Caramel Black Tea @28,000 28,000
+70%
+Less Ice
+PB1: 0
+Subtotal: 28,000
+Total: 28,000
+Cash: 28,000
+CHANGE: 0
+=== id: cord-validation_4
+total: 41000
+items: 1
+1 BBQ Chicken 41,000
+1 Sedang 0
+ITEMS: 1 41,000
+Total. 50.000 41,000
+Pay Cash Change :9,000
+=== id: cord-validation_5
+total: 8000
+items: 1
+LE MINERAL 8,000
+1.00
+NET1 AMT 7,273
+TAX AMT 727
+TOTAL 8,000
+CASH 8,000
+=== id: cord-validation_6
+total: 123000
+items: 3
+1 POTATO SAUSAGE BREAD 19,000
+1 OREO GREEN TEA SPREAD 52,000
+1 WHITE CHOCO BANANA SPREAD 52,000
+TOTAL 123,000
+CARD 123,000
+=== id: cord-validation_7
+total: 59500
+items: 1
+4 Choco Devil 63,636
+CP 360 Club Card -9,545
+SubTotal: 63,636
+Discount: -9,545
+PB1: 5,409
+Total: 59,500
+cash: 100,000
+40,500
+Change:
+=== id: cord-validation_8
+total: 11700
+items: 2
+3X @6500
+TALAM UNGU 19,500
+DISC ITEM -40.000%
+AMOUNT -7,800
+1X @0
+MIKA KECIL 0
+4.00xITEMs
+SUBTOTAL 11,700
+TOTAL 11,700
+CASH 20,000
+CHANGE 8,300
+=== id: cord-validation_9
+total: 20000
+items: 1
+1 Tahu Ikan Oma Giok 20,000
+TOTAL 20,000
+CASH 20,000
+CHANGED 0
+=== id: cord-validation_10
+total: 60000
+items: 2
+2 Serbu 1 40.000
+2 Choco Peanut Bread 20.000
+TOTAL 60.000
+CASH 60.000
+CHANGED 0
+=== id: cord-validation_11
+total: 89100
+items: 4
+Se'I Sapi Sambal Matah ( R ) 1 20.000
+Se'I Sapi Lada Hitam (J) 1 35.000
+Nasi Putih 2 10.000
+Milk Shake Coklat 1 16.000
+Subtotal 81.000
+PB 1 10% 8.100
+Total 89.100
+Kartu 89.100
+Kembali 0
+=== id: cord-validation_12
+total: 72000
+items: 1
+ES KOPI SUSU 4 72.000
+Total 72.000
+GoPay 72.000
+Kembali 0
+=== id: cord-validation_13
+total: 45500
+items: 2
+1 MINERAL 600 ML 7,727
+1 BULGOGI RICE R 33,636
+Subtotal 41,364
+Tax 4,136
+Total 45,500
+CASH 50,000
+Cash CHANGE -4,500
+=== id: cord-validation_14
+total: 39600
+items: 2
+Arem Arem
+2 x @ 12.000 24.000
+Kroket
+1 x @ 12.000 12.000
+Subtotal Rp 36.000
+Tax (10.0%) Rp 3.600
+Total Rp 39.600
+Other Rp 39.600
+=== id: cord-validation_15
+total: 59400
+items: 2
+Arem Arem
+2 12.000 24.000
+Pepenero Pastel
+2 15.000 30.000
+Subtotal Rp 54.000
+Tax (10.0%) Rp 5.400
+Total Rp 59.400
+Cash Rp 100.000
+Change Rp 40.600
+=== id: cord-validation_16
+total: 20000
+items: 1
+1 20,000
+TT 20,000
+TOTAL 20,000
+CASH 100,000
+CHANGE 80,000
+=== id: cord-validation_17
+total: 20000
+items: 1
+LEMONADE 16OZ
+1 20,000 20,000
+SUB TOTAL 20,000
+GRAND TOTAL 20,000
+CASH IDR 100,000
+CHANGE DUE 80.000
+=== id: cord-validation_18
+total: 25000
+items: 2
+beef C roll 3pcs
+1 10,000 10,000
+kaya bred
+1 15,000 15,000
+2 TOTAL 25,000
+CASH 100,000
+CHANGE 75,000
+=== id: cord-validation_19
+total: 42500
+items: 3
+1 FUTAMI 17 GREEN TEA (CLAS 12,500
+1 EGG TART 13,000
+1 GRAIN CROQUE MONSIEUR 17,000
+TOTAL 42,500
+CASH 50,000
+CHANGE 7,500
+=== id: cord-validation_20
+total: 16500
+items: 2
+2 JAMUR 10,000
+1 TAHU 5,000
+SUBTOTAL 15,000
+PB1 10% 1,500
+TOTAL 16,500
+CASH 20,000
+Change 3,500
+=== id: cord-validation_21
+total: 224908
+items: 4
+1 Mango Lemon Tea Rp 29,090
+1 Sliders Set Rp 113,636
+1 Chicken Vege Rice Bowl Rp 86,363
+1 Discount BCA 15% -Rp 34,363
+Net Total: Rp 194,726
+Srv Ch Rp 9,736
+TAX Rp 20,446
+TOTAL: Rp 224,908
+Visa Rp 224,908
+=== id: cord-validation_22
+total: 308000
+items: 1
+1 RedVelvet Nutella 280,000
+.5 Free Mini Candle
+1 Large Box
+SUBTOTAL 280,000
+PB1 28,000
+TOTAL 308,000
+BCA Card 308,000
+=== id: cord-validation_23
+total: 20000
+items: 1
+1 BUBBLE GUM 18,182
+Subtotal
+PAJAK 10% 18,182
+1 Total 1,818
+20.000
+CASH
+20.000
+=== id: cord-validation_24
+total: 80500
+items: 6
+1 PAIN AU CHOCOLATE 11,000
+1 CHOCO CUSTARD PASTRY 12,000
+1 MILK PASTRY ROLL 9,000
+1 REAL CHEESE INSIDE BREAD 13,500
+1 SAUSAGE BREAD 15,000
+1 HAM CHEESE FLAT BREAD 20,000
+TOTAL 80,500
+CASH 100,000
+CHANGE 19,500
+=== id: cord-validation_25
+total: 207900
+items: 7
+1Prs Sop Sui Jiao 33,000
+1Prs Ha Kaou Udng 28,000
+1Prs Sio May Kpting 23,500
+1Prs Siomay Kmbinasi 23,000
+1Prs Leng Hong Kien 30,000
+1Prs Mie Kgkung Trsi 35,500
+1Gls Es Teh Tawar 7,000
+Subtotal 180,000
+Service Charge 9,000
+Pb 1 18,900
+Total 207,900
+Total Item 7
+Total Qty 7
+=== id: cord-validation_26
+total: 35000
+items: 5
+NASI MERAH/PUTIH
+1x 5.000 5.000
+SAYUR
+2x 4.000 8.000
+KERUPUK/SAMBEL
+1x 2.000 2.000
+AYAM
+1x 14.000 14.000
+MINUMAN KEMASAN/REFILL
+1x 6.000 6.000
+Total Rp. 35.000
+=== id: cord-validation_27
+total: 17999
+items: 1
+THAI ICED TEA (L)
+1 16,363 16.363
+Jumlah Item 1
+Sub Total 16,363
+Pajak Resto 1,636
+Grand Total 17,999
+=== id: cord-validation_28
+total: 22000
+items: 2
+ELEPHANT READ BEAN
+1 12,000 12,000
+chapsal twister donnut
+1 10,000 10,000
+TOTAL 22,000
+2
+CASH 22,000
+CHANGE 0
+=== id: cord-validation_29
+total: ?
+items: 1
+Sabun Beras 1
+30000 30000
+Sub Total
+30000
+Discount(0%)
+Tunai
+50000
+Kembalian 20000
+=== id: cord-validation_30
+total: 21000
+items: 2
+1 REDBEAN BRE/D 9,000
+1 FRANKFRUT S/USAGE ROLL 12,000
+TOTAL 21,000
+CASH 50,000
+CHANGE 29,000
+=== id: cord-validation_31
+total: 24000
+items: 1
+1 PREMIUM TOAST PAN BREAD 24,000
+TOTAL 24,000
+CASH 24,000
+CHANGE 0
+=== id: cord-validation_32
+total: 6000
+items: 1
+1 Nasi (MLY) 6.000
+Subtotal 6.000
+TOTAL 6.000
+Go-Pay static QR 6.000
+=== id: cord-validation_33
+total: 57500
+items: 2
+1 GRAINS PAN BREAD 20,500
+1 ICED HIBISCUS LYCHEE TEA 37,000
+TOTAL 57,500
+GIFT50 50,000
+811923270311
+CASH 7,500
+CHANGE 0
+=== id: cord-validation_34
+total: 283338
+items: 4
+1 GRILLED BABY POTATO (R 50,500
+1 TRUFFLE CREAM 76,000
+1 CARBONARA 70,500
+2 ORIGINAL BREWED TEA 46,000
+SUBTTL 243,000
+SVC CHG 6% 14,580
+PB1 10% 25,758
+TOTAL 283,338
+VISA 283,338
+5962
+=== id: cord-validation_35
+total: 304326
+items: 4
+1 BLACK PEPPER MEATBALL 76,500
+1 QUARTO FORMANGGI PASTA 82,500
+1 GREEN TEA WITH CRUMBLE 56,000
+2 ORIGINAL BREWED TEA 46,000
+SUBTTL 261,000
+SVC CHG 6% 15,660
+PB1 10% 27,666
+TOTAL 304,326
+=== id: cord-validation_36
+total: 18999
+items: 1
+1 Soft Ori 3 Top 17,272
+Top Oreo 0
+0
+Top Oreo
+Top Banana 0
+SubTotal: 17,272
+PB1: 1,727
+Total: 18,999
+cash: 18,999
+=== id: cord-validation_37
+total: 70000
+items: 2
+Ice Lemon Tea 13,636
+Gyro Platter - Regular 50,000
+Subtotal 63,636
+PB1-TAX Tax 6,364
+For Here Total 70,000
+Cash 70,000
+=== id: cord-validation_38
+total: 20000
+items: 1
+1 20,000
+TT 20,000
+TOTAL 20,000
+CASH 100,000
+CHANGE 80,000
+=== id: cord-validation_39
+total: 97900
+items: 5
+PKT TELOR/PERKEDEL 26,000
+TERONG 12,000
+PARU 23,000
+SBL GR ATI/AMPLA 20,000
+NESTLE 330 ML 8,000
+5.00 xITEMS
+SUBTOTAL 89,000
+TAX 10% 8,900
+TOTAL 97,900
+CASH 100,000
+CHANGE 2,100
+=== id: cord-validation_40
+total: 379500
+items: 3
+Gojek Chicken 1 95,000
+Chilli Sauce H
+Gojek Chicken 1 180,000
+Soy Sauce F
+Gojek French 1 70,000
+Fries
+Sub Total 345,000
+Service 0
+Tax 34,500
+Discount 0
+TOTAL 379,500
+=== id: cord-validation_41
+total: 2352460
+items: 11
+SOGOGI JAPCHAE 1 150,000
+GONG GIBAB 7 105,000
+CHULPAN CHEESE 1 230,000
+DAK GALBI
+CREAM TEOK PO KI 1 95,000
+EL KEUN 1 120,000
+HWANGTAE
+SUNDUBU(TUKBEGI)
+CHAM KKOT SAL 2 620,000
+U SAM GYEOP 2 290,000
+U SEOL 2 390,000
+U SAM GYEOP 1 0
+ICE COFFE MIX 3 0
+ICE BLACK COFFE 1 0
+Sub Total 2,000,000
+Service 140,000
+Tax 212,460
+Discount 0
+TOTAL 2,352,460
+Card 2,352,460
+CHANGE 0
+=== id: cord-validation_42
+total: 53000
+items: 3
+STIX CINNAMON
+1 19,000 19,000
+CINNAMON SUGAR
+1 17,000 17,000
+TRIPPLE CHEESE
+1 17,000 17,000
+SUB TOTAL 53,000
+GRAND TOTAL 53,000
+VISA 1851 53,000
+CHANGE DUE 0
+=== id: cord-validation_43
+total: 278000
+items: 2
+ROTI UNYIL 170 272.000
+PAPER BAG BESAR 1 6.000
+Total 278.000
+Cash 300.000
+Kembali 22.000
+Total Qty. 171
+=== id: cord-validation_44
+total: 17999
+items: 1
+THAI ICED TEA (L)
+1 16,363 16.363
+Jumlah Item 1
+Sub Total 16.363
+Pajak Resto 1,636
+Grand Total 17,999
+=== id: cord-validation_45
+total: 287760
+items: 4
+1 AOP Seafood 85,000
+1 Omurice Katsu Curry 95,000
+1 Earl Gray Tea 35,000
+1 Hot Tea 25,000
+SUBTOTAL 240,000
+Service 21,600
+PB1 26,160
+TOTAL 287,760
+=== id: cord-validation_46
+total: 22000
+items: 1
+MARBLE CASTELA
+1 22,000 22,000
+1 TOTAL 22,000
+CASH 22,000
+CHANGE 0
+=== id: cord-validation_47
+total: 42000
+items: 1
+1 Seaweed Chicken 42,000 0
+1 - Sedang
+ITEMS: 1 42,000
+Total 42,000
+Pay Cash 50,000 Change: 8,000
+=== id: cord-validation_48
+total: 61500
+items: 3
+1 SB 1 OR 28,636
+1 Chokocha Flt 13,636
+1 Bbq Bento 13,636
+Sub Total 55,908
+P.Rest 10 % 5,592
+Total 61,500
+Cash 70,000
+Kembali 8,500
+3 Items,
+=== id: cord-validation_49
+total: ?
+items: 2
+1x 52.000 52.000
+Nasi CampurBali
+1x 22.000 22.000
+Lemon
+SubTTL 74.000
+TAX 7.400
+CASH 81.400
+=== id: cord-validation_50
+total: 26000
+items: 1
+2 CHOCOLATE ECLAIR 26,000
+TOTAL 26,000
+CASH 26,000
+CHANGE 0
+=== id: cord-validation_51
+total: 57200
+items: 2
+118 Round Wagyu (1gr) 47.200
+1 Wagyu Rice Box 10.000
+Subtotal 57.200
+TOTAL 57.200
+BCA 57.200
+=== id: cord-validation_52
+total: 56000
+items: 3
+2 KENTHIR 2 42.000
+2 KOL GORENG 6.000
+2 TEH MANIS 8.000
+Subtotal 56.000
+Total 56.000
+CASH 56.000
+Kembalian 0
+=== id: cord-validation_53
+total: 31000
+items: 2
+1 Large 1 11.000
+1 *Rhum 0
+1 Pastry Keju 20.000
+1 *Plastik kcl 0
+4 Total 31.000
+Bayar 40.000
+Kembali 9.000
+=== id: cord-validation_54
+total: 40000
+items: 2
+4003-Blueberry Fuji
+40.000 x1 40.000
+6001-Plastic Bag Small
+0 x1 0
+Total Item: 2
+Total. 40.000
+Cash
+Tendered: 50.000
+Change: 10.000
+=== id: cord-validation_55
+total: 60000
+items: 2
+Cha Keaw L... x2 60.000
+Cha Keaw L... x2 60.000
+BCA PAY... (100%) 60.000)
+Total 60.000
+EDC 60.000
+=== id: cord-validation_56
+total: 20000
+items: 1
+Thai Iced T. .x1 20.000
+Subtotal 20.000
+Total 20.000
+Cash 20.000
+Change 0
+=== id: cord-validation_57
+total: 288585
+items: 3
+1 SEAFOOD MARINARA 85,000
+1 CREAMY MARINARA SALMON 85.500
+2 LYCHEE ICE TEA 77,000
+SUBTTL 247,500
+SUC CHG 6% 14,850
+PB1 10% 26,235
+TOTAL 288,585
+=== id: cord-validation_58
+total: 25000
+items: 1
+1 Viet Milk Coffee 25.000
++Hot
++M
+Subtotal 25.000
+Total 25.000
+CASH 25.000
+Kembalian 0
+=== id: cord-validation_59
+total: 664329
+items: 9
+1 XLB Org Pork 10x 78,000
+1 Sicito Babi 65,000
+1 Hotplate Tahu 58,000
+1 DF Fish Fillet Garlc 108,000
+1 LM Pork Belly 88,000
+1 Siew Mai 38,800
+5 Kwan Yin Cup 50,000
+1 Herbal Jelly 38,000
+1 Onde-Onde 38,000
+ITEMS: 13 561,800
+Service charge 42,135
+PB1 60,394
+Total 664,329
+=== id: cord-validation_60
+total: 180000
+items: 1
+1 VANILLA CHOCO HEART CAKE 180,000
+TOTAL 180,000
+VISA CARD 180,000
+=== id: cord-validation_61
+total: 8250
+items: 2
+Populaire Chocolate
+1 4,500 4,500
+Paddle Pop Choco Magma
+1 3,000 3,000
+Sub Total 7,500
+Pajak Resto (10%) 750
+Total Bayar 8,250
+Uang Bayar 10,000
+Free Kembalian 50
+Total Kembalian 1,800
+=== id: cord-validation_62
+total: 62000
+items: 3
+1 French Fries 10,909
+2 Cheese Burger 36,364
+1 Milo 9.091
+SUBTOTAL 56,364
+PB1 5,636
+TOTAL 62,000
+CASH 100,000
+Change 38,000
+=== id: cord-validation_63
+total: 56800
+items: 2
+ISI CAMPUR 1 43,636 43.636
+A.MINERAL BOTOL 1 8.000 8.000
+TOTAL 51,636
+TAX 10.00 % 5,164
+GRAND TOTAL 56,800
+TUNAI 110,000
+KEMBALI 53.200
+=== id: cord-validation_64
+total: 20000
+items: 1
+1 WHOLE WHEAT PAN BREAD 20,000
+TOTAL 20,000
+CASH 100,000
+CHANGE 80,000
+=== id: cord-validation_65
+total: 54600
+items: 2
+BASO TAHU 1 43.636 43.636
+NASI PUTIH 1 6.000 6.000
+TOTAL 49.636
+TAX 10.00 % 4.964
+GRAND TOTAL 54.600
+TUNAI 60.100
+KEMBALI 5.500
+=== id: cord-validation_66
+total: 7000
+items: 1
+AIR MINERAL 7,000
+TL 7,000
+CASH 7,000
+=== id: cord-validation_67
+total: 76000
+items: 1
+1 PAKET BER2 69,091
+1 BREAD N CHEESE DEL
+1 MAC N CHEESE DEL
+1 PEPSI DEL
+1 P/P THUOSAND ISL DEL
+1 LIPTON ICE TEA DEL
+SUBTOTAL 69,091
+TAX 6,909
+TOTAL 76,000
+=== id: cord-validation_68
+total: 26000
+items: 1
+2 X 13,000
+Honey Mandarin 26,000
+TOTAL 26,000
+CASH 30,000
+CHANGE 4,000
+=== id: cord-validation_69
+total: 174983
+items: 3
+1 SOTO MEDAN+NASI 59.500
+1 GADO-GADO 34.500
+1 SOTO BETAWI + NASI 57.500
+Subtotal 151.500
+Service Charge 5 7.575
+Pajak RESTO 10% 15.908
+3TOTAL 174.983
+=== id: cord-validation_70
+total: 121798
+items: 3
+1 KaraageCurryTeishoku 69,000
+1 Lemon Plate 19,000
+1 Ocha Hot 15,000
+SUBTOTAL 103,000
+Service 7,725
+PB1 11,073
+TOTAL 121,798
+Total item 3 Total Qty 3
+=== id: cord-validation_71
+total: 20000
+items: 1
+1 Dum Dum Thai Coffee 19.000
+1 Ice 1.000
+Subtotal 20.000
+TOTAL 20.000
+Cash 50.000
+Change Due 30.000
+=== id: cord-validation_72
+total: 36000
+items: 2
+STIX CINNAMON
+1 x 19,000 19,000
+TRIPPLE CHEESE
+1 x 17,000 17,000
+SUB TOTAL 36,000
+GRAND TOTAL 36,000
+MASTER 4607 36,000
+CHANGE DUE 0
+=== id: cord-validation_73
+total: 20000
+items: 1
+ICED TT 20,000
+TOTAL 20,000
+CASH 50,000
+CHANGE 30,000
+=== id: cord-validation_74
+total: 20000
+items: 1
+THAI ICED TEA
+1 @20.000 20.000
+SUB-TOTAL 20.000
+GRANDTOTAL 20.000
+CASH 20.000
+CHANGED 0
+=== id: cord-validation_75
+total: 66500
+items: 5
+2 KFC Winger HC 40,000
+1 Ori Bento 13,636
+1 Mango Float 5,909
+1 F.Wngr GES-HC 0
+1 CHARGE TA 909
+Sub Total 60,454
+P.Rest 10 % 6,046
+Total 66,500
+Cash 100,000
+Kembali 33,500
+6 Items,
+=== id: cord-validation_78
+total: 177870
+items: 4
+2 Mineral Water 18 000
+1 Teh Tawar Dingin 11.000
+2 Soto Betawi 116.000
+1 NASI PUTIH 9.000
+Subtotal 154 000
+Servi Charge 5/ 7 700
+Pajak Rest 10> 16 170
+6 Total 177.870
+=== id: cord-validation_79
+total: 72000
+items: 7
+1 Crab Stick 9.000
+1 Bakso Lobster 10.000
+1 Sawi Putih 7.000
+1 Jamur Enoki 8.000
+1 Jamur Kuping 8.000
+2 Maling
+12000 24.000
+1 Nasi (MLY) 6.000
+Subtotal 72.000
+TOTAL 72.000
+BCA 72.000
+=== id: cord-validation_80
+total: 25000
+items: 1
+1 Sate Padang 25.000
+1 Total 25.000
+Cash 25.000

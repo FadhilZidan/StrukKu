@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet "Kawung" (sama dengan Sk di ui/theme/Theme.kt) -->
+    <color name="paper">#FFF6EFE0</color>
+    <color name="surface">#FFFFFAF0</color>
+    <color name="ink">#FF1D2A5C</color>
+    <color name="ink2">#FF5A5C70</color>
+    <color name="rule">#FFE6D9BF</color>
+    <color name="rule_strong">#FFC9B892</color>
+    <color name="soga">#FF9A4F24</color>
+</resources>
