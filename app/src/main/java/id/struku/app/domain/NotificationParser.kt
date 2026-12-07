@@ -21,11 +21,11 @@ data class NotificationTemplate(
 
 object NotificationTemplates {
     val bundled: List<NotificationTemplate> = listOf(
-        NotificationTemplate("""(?i)pembayaran\s+rp\.?\s?[\d.,]+\s+(?:ke|di)\s+(.+?)\s+(?:berhasil|sukses)""", note = "GoPay: Pembayaran Rp25.000 ke Kopi Kenangan berhasil"),
-        NotificationTemplate("""(?i)berhasil\s+(?:bayar|membayar)\s+rp\.?\s?[\d.,]+\s+(?:ke|di)\s+([^.,!\n]+)""", note = "DANA: Kamu berhasil bayar Rp25.000 ke Kopi Kenangan"),
-        NotificationTemplate("""(?i)(?:pembayaran|transaksi)\s+(?:berhasil|sukses)\s+(?:di|ke)\s+(.+?)\s+(?:sebesar|senilai|rp)""", note = "OVO/ShopeePay: Pembayaran berhasil di X sebesar Rp25.000"),
-        NotificationTemplate("""(?i)(?:qris|debit|transaksi)\s+rp\.?\s?[\d.,]+\s+(?:di|ke|pada)\s+([^.,!\n]+)""", note = "BCA/livin': Transaksi QRIS Rp25.000 di KOPI KENANGAN"),
-        NotificationTemplate("""(?i)\b(?:ke|di|kepada)\s+([A-Z][\w&' .-]{2,40}?)(?:\s+(?:berhasil|sukses|pada|tanggal)|[.,!]|$)""", confidence = 0.82f, note = "Umum"),
+        NotificationTemplate("""(?i)pembayaran\s+(?:rp\.?|idr)\s?[\d.,]+\s+(?:ke|di)\s+(.+?)\s+(?:berhasil|sukses|telah\s+diterima|diterima)""", note = "GoPay: Pembayaran Rp25.000 ke Kopi Kenangan berhasil"),
+        NotificationTemplate("""(?i)berhasil\s+(?:bayar|membayar)\s+(?:rp\.?|idr)\s?[\d.,]+\s+(?:ke|di)\s+([^.,!\n]+)""", note = "DANA: Kamu berhasil bayar Rp25.000 ke Kopi Kenangan"),
+        NotificationTemplate("""(?i)(?:pembayaran|transaksi)\s+(?:berhasil|sukses)\s+(?:di|ke)\s+(.+?)\s+(?:sebesar|senilai|rp|idr)""", note = "OVO/ShopeePay: Pembayaran berhasil di X sebesar Rp25.000"),
+        NotificationTemplate("""(?i)(?:qris|debit|transaksi)\s+(?:rp\.?|idr)\s?[\d.,]+\s+(?:di|ke|pada)\s+([^.,!\n]+)""", note = "BCA/livin': Transaksi QRIS Rp25.000 di KOPI KENANGAN"),
+        NotificationTemplate("""(?i)\b(?:ke|di|kepada)\s+([A-Z][\w&' .-]{2,40}?)(?:\s+(?:berhasil|sukses|telah\s+diterima|diterima|pada|tanggal)|[.,!]|$)""", confidence = 0.82f, note = "Umum"),
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -38,12 +38,17 @@ object NotificationParser {
     /** [matched] false berarti tidak ada templat yang cocok: kandidat untuk cadangan LLM. */
     data class Parsed(val amount: Long, val merchant: String, val confidence: Float, val matched: Boolean = true)
 
-    private val ignore = Regex(
-        """(?i)\b(otp|kode verifikasi|kode rahasia|jangan berikan|promo|voucher|diskon|cashback hingga|gratis ongkir|undian|menang)\b"""
+    private val hardIgnore = Regex(
+        """(?i)\b(otp|kode verifikasi|kode rahasia|jangan berikan|promo|cashback hingga|gratis ongkir|undian|menang)\b"""
     )
+    private val softIgnore = Regex("""(?i)\b(voucher|diskon)\b""")
     private val paymentWords = Regex("""(?i)\b(pembayaran|bayar|dibayar|transaksi|transfer|terpotong|debit|qris|berhasil|sukses)\b""")
-    private val incomingWords = Regex("""(?i)\b(diterima|masuk|menerima|top ?up berhasil|isi saldo)\b""")
-    private val amount = Regex("""(?i)rp\.?\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d{2})?""")
+    private val paymentAction = Regex("""(?i)\b(pembayaran|bayar|dibayar|transaksi|transfer|terpotong|debit|qris)\b""")
+    private val completedWords = Regex("""(?i)\b(berhasil|sukses|terpotong|dibayar)\b""")
+    private val incomingWords = Regex(
+        """(?i)\b(menerima|top ?up berhasil|isi saldo|saldo masuk|dana masuk|uang masuk|transfer masuk|kiriman dana|pemasukan|telah masuk ke (?:saldo|rekening)|diterima dari)\b"""
+    )
+    private val amount = Regex("""(?i)(?:rp\.?|idr)\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d{2})?""")
     private val cache = HashMap<String, Regex?>()
 
     private fun regex(p: String): Regex? = synchronized(cache) {
@@ -58,7 +63,8 @@ object NotificationParser {
     ): Parsed? {
         val full = listOfNotNull(title, text).joinToString(". ").trim()
         if (full.isBlank()) return null
-        if (ignore.containsMatchIn(full)) return null
+        if (hardIgnore.containsMatchIn(full)) return null
+        if (softIgnore.containsMatchIn(full) && !(paymentAction.containsMatchIn(full) && completedWords.containsMatchIn(full))) return null
         if (!paymentWords.containsMatchIn(full)) return null
         if (incomingWords.containsMatchIn(full)) return null // pemasukan dicatat manual dulu (keputusan desain)
 

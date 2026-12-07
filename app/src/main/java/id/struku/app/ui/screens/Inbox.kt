@@ -101,7 +101,11 @@ fun InboxScreen(vm: MainViewModel, nav: NavController) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Pill("Semua", filter == null, count = drafts.size) { filter = null }
-            listOf(Source.NOTIF, Source.STRUK, Source.SCREENSHOT, Source.KETIK).forEach { s ->
+            val sources = buildList {
+                add(Source.NOTIF); add(Source.STRUK); add(Source.SCREENSHOT); add(Source.KETIK)
+                if (drafts.any { it.source == Source.MANUAL }) add(Source.MANUAL)
+            }
+            sources.forEach { s ->
                 Pill(s.label, filter == s.name, count = drafts.count { it.source == s }) { filter = s.name }
             }
         }

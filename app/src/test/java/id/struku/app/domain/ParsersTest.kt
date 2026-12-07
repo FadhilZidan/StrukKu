@@ -104,6 +104,34 @@ class NotificationParserTest {
         assertNull(NotificationParser.parse("OVO", "Kode OTP kamu 123456. Jangan berikan ke siapa pun"))
         assertNull(NotificationParser.parse("ShopeePay", "Promo! Cashback hingga Rp50.000 untuk pembayaran QRIS"))
         assertNull(NotificationParser.parse("DANA", "Kamu menerima Rp100.000 dari Budi"))
+        assertNull(NotificationParser.parse("BCA", "Transfer masuk Rp500.000 dari Andi"))
+        assertNull(NotificationParser.parse("GoPay", "Top up berhasil Rp100.000"))
+        assertNull(NotificationParser.parse("OVO", "Voucher diskon Rp20.000 untuk kamu"))
+    }
+
+    @Test fun idrAndCompletedPaymentWithVoucherOrDiterima() {
+        val idr = NotificationParser.parse("BCA", "Transaksi QRIS IDR 50,000.00 di KOPI KENANGAN")
+        assertNotNull(idr); idr!!
+        assertEquals(50_000L, idr.amount)
+        assertEquals("Kopi Kenangan", idr.merchant)
+
+        val diterima = NotificationParser.parse("GoPay", "Pembayaran Rp25.000 ke Kopi Kenangan telah diterima")
+        assertNotNull(diterima); diterima!!
+        assertEquals(25_000L, diterima.amount)
+        assertEquals("Kopi Kenangan", diterima.merchant)
+
+        val voucher = NotificationParser.parse("ShopeePay", "Pembayaran Rp45.000 ke Indomaret berhasil. Pakai voucher Rp5.000")
+        assertNotNull(voucher); voucher!!
+        assertEquals(45_000L, voucher.amount)
+        assertEquals("Indomaret", voucher.merchant)
+    }
+
+    @Test fun notificationAppsAliases() {
+        assertEquals("GoPay", id.struku.app.data.NotificationApps.byPackage("com.gojek.gopay")?.name)
+        assertEquals("ShopeePay", id.struku.app.data.NotificationApps.byPackage("com.shopeepay.id")?.name)
+        assertEquals("BCA", id.struku.app.data.NotificationApps.byPackage("com.bca.mybca.omni.android")?.name)
+        assertTrue(id.struku.app.data.NotificationApps.isAllowed("com.gojek.gopay", setOf("com.gojek.app")))
+        assertTrue(id.struku.app.data.NotificationApps.isAllowed("com.bca.mybca.omni.android", id.struku.app.data.NotificationApps.defaultSelected))
     }
 }
 

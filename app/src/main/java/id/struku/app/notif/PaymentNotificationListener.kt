@@ -29,45 +29,56 @@ class PaymentNotificationListener : NotificationListenerService() {
     private val guard = CoroutineExceptionHandler { _, e -> CrashLog.note("notif", e) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + guard)
 
-    /** Notifikasi yang sama sering diposting ulang (diperbarui); jangan jadikan draf dua kali. */
-    private val seen = object : LinkedHashMap<String, Boolean>(64, .75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Boolean>?) = size > 200
+    /** Notifikasi yang sama sering diposting ulang dalam beberapa detik; dedup hanya dalam jendela singkat agar transaksi berulang tidak hilang. */
+    private val seen = object : LinkedHashMap<String, Long>(64, .75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Long>?) = size > 200
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         sbn ?: return
         val pkg = sbn.packageName ?: return
         // Cek paket dulu, sebelum menyentuh isi notifikasi (extras dari aplikasi lain bisa gagal dibaca).
-        if (NotificationApps.byPackage(pkg) == null) return
+        val appInfo = NotificationApps.byPackage(pkg) ?: return
         val (title, text) = try {
             val extras = sbn.notification?.extras ?: return
-            extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() to
-                (extras.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: extras.getCharSequence(Notification.EXTRA_TEXT))?.toString()
+            val mainText = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
+                ?: extras.getCharSequence(Notification.EXTRA_TEXT)
+                ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString(". ")
+            extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() to mainText?.toString()
         } catch (e: Exception) {
             CrashLog.note("notif-extras", e)
             return
         }
-        val dedupKey = "$pkg|$title|$text"
-        synchronized(seen) { if (seen.put(dedupKey, true) != null) return }
+        val postTime = sbn.postTime
         val app = StruKuApp.instance
         scope.launch {
             val settings = app.prefs.current()
-            if (pkg !in settings.allowedApps) return@launch
+            if (!NotificationApps.isAllowed(pkg, settings.allowedApps)) return@launch
+            val dedupKey = "$pkg|$title|$text"
+            val isDupPost = synchronized(seen) {
+                val prev = seen[dedupKey]
+                if (prev != null && kotlin.math.abs(postTime - prev) < DEDUP_WINDOW_MS) {
+                    true
+                } else {
+                    seen[dedupKey] = postTime
+                    false
+                }
+            }
+            if (isDupPost) return@launch
             val raw = NotificationParser.parse(title, text, pkg, TemplateStore.templates(app)) ?: return@launch
-            val parsed = NotificationLlmFallback.improve(app, NotificationApps.byPackage(pkg)?.name ?: pkg, title, text, raw, settings.offlineMode)
+            val parsed = NotificationLlmFallback.improve(app, appInfo.name, title, text, raw, settings.offlineMode)
             val repo = app.repository
             val (cat, fromRule) = repo.categorize(parsed.merchant)
-            val appInfo = NotificationApps.byPackage(pkg)
             repo.addDraft(
                 TransactionEntity(
                     amount = parsed.amount,
                     merchant = parsed.merchant,
                     category = cat,
-                    timestamp = sbn.postTime,
+                    timestamp = postTime,
                     source = Source.NOTIF,
                     confidence = if (fromRule) maxOf(parsed.confidence, 0.96f) else parsed.confidence,
-                    sourceApp = appInfo?.name ?: pkg,
-                    paymentMethod = appInfo?.name,
+                    sourceApp = appInfo.name,
+                    paymentMethod = appInfo.name,
                 ),
                 autoConfirmHigh = settings.autoConfirmHigh,
             )
@@ -81,6 +92,8 @@ class PaymentNotificationListener : NotificationListenerService() {
     }
 
     companion object {
+        private const val DEDUP_WINDOW_MS = 60_000L
+
         fun isEnabled(context: Context): Boolean {
             val flat = Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners") ?: return false
             val me = ComponentName(context, PaymentNotificationListener::class.java)

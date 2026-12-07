@@ -10,6 +10,7 @@ import id.struku.app.data.BackupCodec
 import id.struku.app.data.BudgetEntity
 import id.struku.app.data.Settings
 import id.struku.app.data.Source
+import id.struku.app.data.Status
 import id.struku.app.data.TransactionEntity
 import id.struku.app.billing.Billing
 import id.struku.app.cloud.FirebaseSetup
@@ -292,22 +293,27 @@ class MainViewModel : ViewModel() {
         if (uris.isEmpty()) return
         if (uris.size == 1) {
             processImage(context, uris.first(), Source.SCREENSHOT)
-            _navigate.tryEmit(Routes.RESULT)
+            openRoute(Routes.RESULT)
             return
         }
         launchSafe {
+            val offline = settings.value?.offlineMode ?: true
             var ok = 0
             for (u in uris) {
                 runCatching {
                     val lines = withContext(Dispatchers.IO) { Ocr.readLines(context.applicationContext, u) }
-                    val r = ReceiptParser.parse(lines)
+                    if (lines.isEmpty()) return@runCatching
+                    val (r, llmCategory) = app.extractor(offline).extract(lines)
                     if (r.total > 0) {
-                        val (cat, _) = repo.categorize(r.merchant)
+                        val (localCat, fromRule) = repo.categorize(r.merchant, lines.joinToString(" "))
+                        val cat = if (!fromRule && llmCategory != null) llmCategory else localCat
+                        val items = ItemSplit.encode(BillItems.billFrom(r.lines, r.total))
                         repo.addDraft(
                             TransactionEntity(
                                 amount = r.total, merchant = r.merchant, category = cat, timestamp = r.timestamp,
                                 source = Source.SCREENSHOT, confidence = r.confidence, paymentMethod = r.paymentMethod,
                                 itemCount = r.itemCount, uncertainFields = r.uncertain.joinToString(","),
+                                items = items,
                             )
                         )
                         ok++
@@ -315,7 +321,7 @@ class MainViewModel : ViewModel() {
                 }
             }
             showToast("$ok dari ${uris.size} screenshot jadi draf")
-            _navigate.tryEmit(Routes.INBOX)
+            openRoute(Routes.INBOX)
         }
     }
 
@@ -362,22 +368,31 @@ class MainViewModel : ViewModel() {
                 return@launchSafe
             }
             val now = System.currentTimeMillis()
+            val autoConfirm = settings.value?.autoConfirmHigh ?: false
+            var draftCount = 0
+            var confirmedCount = 0
             for (i in items) {
                 val (cat, fromRule) = if (i.isIncome) Categories.PEMASUKAN.id to true else repo.categorize(i.description)
-                repo.addDraft(
+                val id = repo.addDraft(
                     TransactionEntity(
                         amount = i.amount, isIncome = i.isIncome, merchant = i.description, category = cat,
                         timestamp = now, source = Source.KETIK,
                         confidence = if (fromRule || i.confident) .97f else .85f,
                         paymentMethod = if (i.isIncome) null else "Tunai",
                     ),
-                    autoConfirmHigh = settings.value?.autoConfirmHigh ?: false,
+                    autoConfirmHigh = autoConfirm,
                 )
+                if (repo.get(id)?.status == Status.CONFIRMED) confirmedCount++ else draftCount++
+            }
+            val summary = when {
+                confirmedCount == 0 -> "$draftCount draf masuk kotak masuk."
+                draftCount == 0 -> "$confirmedCount transaksi langsung tersimpan ke riwayat."
+                else -> "$draftCount draf masuk kotak masuk, $confirmedCount langsung tersimpan ke riwayat."
             }
             _typeChat.update {
                 it + ChatMsg(
                     false,
-                    "${items.size} draf masuk kotak masuk.",
+                    summary,
                     items.map { i -> "${i.description} · ${i.category.label}" to i.amount },
                 )
             }

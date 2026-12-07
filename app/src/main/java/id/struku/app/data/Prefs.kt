@@ -125,18 +125,40 @@ class Prefs(private val context: Context) {
 
 /** Aplikasi bank dan e-wallet yang templat notifikasinya dikenali (usulan PRD). */
 object NotificationApps {
-    data class App(val pkg: String, val name: String, val short: String, val color: Long)
+    data class App(
+        val pkg: String,
+        val name: String,
+        val short: String,
+        val color: Long,
+        /** Paket tambahan dari layanan yang sama (mis. aplikasi GoPay / ShopeePay mandiri, myBCA). */
+        val extraPkgs: Set<String> = emptySet(),
+    ) {
+        fun matches(packageName: String): Boolean = pkg == packageName || packageName in extraPkgs
+    }
 
     val all = listOf(
-        App("com.gojek.app", "GoPay", "GP", 0xFF00AA13),
+        App("com.gojek.app", "GoPay", "GP", 0xFF00AA13, setOf("com.gojek.gopay")),
         App("ovo.id", "OVO", "OV", 0xFF4C3494),
         App("id.dana", "DANA", "DA", 0xFF118EEA),
-        App("com.shopee.id", "ShopeePay", "SP", 0xFFEE4D2D),
-        App("com.bca", "BCA mobile", "BC", 0xFF0060AF),
+        App("com.shopee.id", "ShopeePay", "SP", 0xFFEE4D2D, setOf("com.shopeepay.id")),
+        App("com.bca", "BCA", "BC", 0xFF0060AF, setOf("com.bca.mybca.omni.android")),
         App("id.bmri.livin", "livin' by Mandiri", "LV", 0xFF003D79),
+        App("id.co.bri.brimo", "BRImo", "BR", 0xFF00529C),
+        App("id.bni.wondr", "BNI / wondr", "BN", 0xFFF15A23, setOf("src.com.bni")),
+        App("id.co.bankbkemobile.digitalbank", "SeaBank", "SB", 0xFFFF6B00),
+        App("com.jago.digitalBanking", "Bank Jago", "JG", 0xFFFFA800),
+        App("com.bcadigital.blu", "blu by BCA Digital", "BL", 0xFF00B4D8),
+        App("com.bsm.activity2", "BSI / BYOND", "BS", 0xFF00A39D, setOf("com.bsi.byond")),
+        App("com.telkom.mwallet", "LinkAja", "LA", 0xFFE31E24),
     )
 
-    val defaultSelected: Set<String> = setOf("com.gojek.app", "ovo.id", "id.dana", "com.shopee.id")
+    val defaultSelected: Set<String> = all.map { it.pkg }.toSet()
 
-    fun byPackage(pkg: String): App? = all.firstOrNull { it.pkg == pkg }
+    fun byPackage(pkg: String): App? = all.firstOrNull { it.matches(pkg) }
+
+    fun isAllowed(pkg: String, allowedApps: Set<String>): Boolean {
+        if (pkg in allowedApps) return true
+        val app = byPackage(pkg) ?: return false
+        return app.pkg in allowedApps
+    }
 }

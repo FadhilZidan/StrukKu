@@ -115,7 +115,7 @@ fun HistoryScreen(vm: MainViewModel, nav: NavController) {
             Categories.expense.forEach { c ->
                 Pill(c.label.substringBefore(" "), category == c.id, onClick = { category = if (category == c.id) null else c.id })
             }
-            listOf(Source.NOTIF, Source.STRUK, Source.SCREENSHOT, Source.KETIK).forEach { s ->
+            listOf(Source.NOTIF, Source.STRUK, Source.SCREENSHOT, Source.KETIK, Source.MANUAL).forEach { s ->
                 Pill(s.label, source == s.name, onClick = { source = if (source == s.name) null else s.name })
             }
         }
